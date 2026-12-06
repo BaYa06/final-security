@@ -11,3 +11,6 @@ acl,3,1.47,0.38,sent=600;lost=0;p95_ms=2.50;warmup=10
 tls,1,1.82,0.51,sent=600;lost=0;p95_ms=3.07;warmup=10
 tls,2,1.84,0.51,sent=600;lost=0;p95_ms=2.85;warmup=10
 tls,3,1.82,0.57,sent=600;lost=0;p95_ms=2.62;warmup=10
+mtls,1,2.00,0.52,sent=600;lost=0;p95_ms=2.95;warmup=10
+mtls,2,1.74,0.48,sent=600;lost=0;p95_ms=2.47;warmup=10
+mtls,3,1.83,0.52,sent=600;lost=0;p95_ms=2.57;warmup=10
