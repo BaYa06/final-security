@@ -6,11 +6,11 @@
 ## Шаг 0. Формат обмена с A
 - [x] Создать структуру папок (ml/, results/, evidence/, docs/, plan.md, AI_USE.md, README.md)
 - [x] Шаблон results/results.csv: stage, run, latency_ms, cpu_percent, notes (примеры помечены EXAMPLE_REMOVE)
-- [~] A заполняет results.csv. Текущие данные в results/ УСТАРЕЛИ (баг: flood-тест перезаписал raw baseline). A заменит свои файлы: готовы baseline и auth; ждём acl, tls, mtls, limits
+- [~] A заполняет results.csv: baseline и auth заменены 2026-12-06 (прогрев 10 исключён, пересчитано из raw); прогрев в данных = 1 сообщение; ждём acl, tls, mtls, limits
 - [x] Решено (2026-12-06): этапы кумулятивные; прогрев = первые 10 сообщений не входят в latency_ms на всех этапах
 - [ ] A проверяет прогрев на tls (первые 20 значений raw); если длиннее 10, меняем для всех этапов
 - [ ] A: results/connect.csv (stage,run,connect_ms,notes) для всех этапов
-- [ ] A: код лаборатории в lab/ (секреты в .gitignore, шаблоны *.example)
+- [x] A: код лаборатории в lab/ (секреты в .gitignore, шаблоны *.example)
 - [ ] Решить: нужен ли график flood-теста (results/flood.csv) в отчёте
 - [ ] B: добавить connect.csv в plots.py, когда появятся данные
 - [x] A написала условия прогонов (results/setup.md) и версии (results/versions.md, 1 поле не заполнено)
@@ -71,4 +71,4 @@
 
 ## Совместная работа
 - [x] Git-репозиторий github.com/BaYa06/final-security, CLAUDE.md с контекстом для Claude у A (2026-12-06)
-- [ ] A клонирует репозиторий и проверяет, что её Claude читает CLAUDE.md
+- [x] A клонирует репозиторий и проверяет, что её Claude читает CLAUDE.md

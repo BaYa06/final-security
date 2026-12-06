@@ -19,3 +19,9 @@
 | 2026-12-06 | По моей просьбе скопировал файлы A из p13-results/ в results/ (results.csv заменил шаблон, + setup.md, versions.md, raw/), сверил побайтно (cmp/diff), удалил p13-results/; запустил plots.py: построены графики baseline, summary.csv/md | TODO |
 | 2026-12-06 | Создал CLAUDE.md (контекст и правила для Claude у A), git init, первый коммит и push в github.com/BaYa06/final-security по моей команде | TODO |
 | 2026-12-06 | По моему подтверждению записал договорённости с A в CLAUDE.md, README, plan.md, report_skeleton.md: кумулятивные этапы, прогрев 10 сообщений, формат connect.csv, flood.csv, lab/, владельцы файлов в results/ | TODO |
+| 2026-12-06 | A: пошагово помог установить Ubuntu и Kali в UTM, настроить сеть Host Only и статические IP | TODO |
+| 2026-12-06 | A: написал lab/docker-compose.yml, baseline.conf, auth.conf, sensors/sensor.py, scripts/make_creds.sh и make_passwd.sh | TODO |
+| 2026-12-06 | A: написал bench/measure.py (задержка + CPU), recompute_warmup.py, а для Kali flood.py и bruteforce.py с лимитами из scope | TODO |
+| 2026-12-06 | A: нашёл свой баг в measure.py (flood-тест перезаписал raw baseline), исправил, baseline переснят | TODO |
+| 2026-12-06 | A: составил текст scope statement (адреса и лимиты проверила и отправила я) | TODO |
+| 2026-12-06 | A: перенёс лабораторию в lab/, .gitignore для секретов, дал команды коммитов (выполнила я) | TODO |
