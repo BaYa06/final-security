@@ -1,0 +1,26 @@
+# P13 MQTT-Lock lab
+
+Eclipse Mosquitto 2.1.4 (pinned by digest) + simulated sensors in Docker.
+Stages are cumulative: baseline -> auth -> acl -> tls -> mtls -> limits.
+
+## Run
+    cd lab
+    ./scripts/make_creds.sh        # creates secrets/credentials.txt (random device passwords)
+    ./scripts/make_passwd.sh       # hashes them into broker/config/passwd
+    cp .env.example .env           # set STAGE=baseline|auth|acl|tls|mtls|limits
+    docker compose up -d --build
+
+The broker port is bound to 192.168.128.10 (our lab Host-Only address);
+change it in docker-compose.yml for a different network.
+
+## Measure (from the repository root)
+    python3 -m venv .venv && .venv/bin/pip install paho-mqtt==2.1.0 psutil
+    .venv/bin/python lab/bench/measure.py --stage auth --run 1 --user bench --password <from secrets>
+
+Output: results/results.csv (stage,run,latency_ms,cpu_percent,notes) and
+results/raw/<stage>_run<N>.csv. The first 10 messages of a run are excluded from
+latency_ms (warm-up, agreed with B); raw files keep all values. Conditions: results/setup.md.
+
+## Secrets
+secrets/, broker/config/passwd, broker/certs/ and .env are not in git.
+Templates: secrets/credentials.txt.example, .env.example.

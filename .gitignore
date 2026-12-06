@@ -4,3 +4,11 @@ models/
 __pycache__/
 .DS_Store
 archive/
+
+# lab secrets: generated locally, see lab/README.md
+lab/secrets/*
+!lab/secrets/*.example
+lab/broker/config/passwd
+lab/broker/certs/
+lab/.env
+results/*.bak

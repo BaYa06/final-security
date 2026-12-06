@@ -1,0 +1,37 @@
+name: p13
+services:
+  mosquitto:
+    image: eclipse-mosquitto@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
+    container_name: mosquitto
+    volumes:
+      - ./broker/config/${STAGE:-baseline}.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./broker/config/passwd:/mosquitto/config/passwd:ro
+    ports:
+      - "192.168.128.10:1883:1883"
+    networks:
+      lab:
+        ipv4_address: 172.28.0.2
+    restart: unless-stopped
+
+  sensors:
+    build: ./sensors
+    container_name: sensors
+    environment:
+      BROKER_HOST: mosquitto
+      BROKER_PORT: 1883
+      N_SENSORS: 5
+      RATE_HZ: 1
+      CREDS_FILE: /run/creds/credentials.txt
+    volumes:
+      - ./secrets/credentials.txt:/run/creds/credentials.txt:ro
+    depends_on: [mosquitto]
+    networks:
+      lab:
+        ipv4_address: 172.28.0.10
+    restart: unless-stopped
+
+networks:
+  lab:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
