@@ -38,3 +38,9 @@ Synthetic accounts only. Delete captures and logs after grades are released (cou
 | *_mtls_forged_cert_refused.txt | mtls | self-made certificate with CN=operator: refused (broker: certificate verify failed) |
 | *_mtls_server_requests_client_cert.txt | mtls | broker accepts only client certificates issued by CN=P13 Lab CA |
 | *_mtls_broker_rejections.txt | mtls | broker log with the reason for each rejected attempt from 192.168.128.20 |
+| *_mtls_flood_compromised_device.txt, *_mtls_flood_delivered.txt, *_mtls_flood_*.png | mtls | stolen sensor-05 certificate: 90 007 msgs sent, 72 727 delivered in 40 s, broker CPU 8.71 % |
+| *_limits_flood_compromised_device.txt, *_limits_flood_delivered.txt, *_limits_firewall_counters.txt, *_limits_flood_pkts_rule_ineffective.png | limits | packet-rate rule (300 pkt/s): 79 740 delivered, only 355 packets dropped; ineffective |
+| *_limits_flood_bytes_*.txt, *_limits_firewall_bytes_counters.txt, *_limits_flood_bytes_rule_effective.png | limits | byte-rate rule (32 kB/s): 8 295 delivered (~9x fewer), CPU back to 0.52 % |
+| *_limits_big_packet*.txt, *_limits_big_packet_*.png | limits | 2000-byte packet: broker disconnects the client (oversize packet) |
+| *_limits_max_connections.txt, *_limits_max_connections_refused.png | limits | 14 of 25 extra connections accepted (20 - 6), 11 refused |
+| *_limits_measurements.png | limits | normal measurements of the limits stage |

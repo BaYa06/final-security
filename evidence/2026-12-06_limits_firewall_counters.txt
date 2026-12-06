@@ -1,0 +1,4 @@
+Chain DOCKER-USER (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+  355 89862 DROP       6    --  enp0s2 *       0.0.0.0/0            0.0.0.0/0            tcp dpt:8883 limit: above 300/sec burst 600 mode srcip
+    0     0 DROP       6    --  enp0s2 *       0.0.0.0/0            0.0.0.0/0            tcp dpt:8883 ctstate NEW limit: above 20/min burst 10 mode srcip

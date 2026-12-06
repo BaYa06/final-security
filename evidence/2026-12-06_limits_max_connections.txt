@@ -1,0 +1,7 @@
+accepted conn-test clients: 14
+mosquitto  | 1796570732: Client connection from 192.168.128.10 denied: max_connections exceeded.
+mosquitto  | 1796570732: Client connection from 192.168.128.10 denied: max_connections exceeded.
+mosquitto  | 1796570732: Client connection from 192.168.128.10 denied: max_connections exceeded.
+mosquitto  | 1796570732: Client connection from 192.168.128.10 denied: max_connections exceeded.
+mosquitto  | 1796570732: Client connection from 192.168.128.10 denied: max_connections exceeded.
+refused: 11 of 25 (mosquitto_sub 'Broken pipe'); mosquitto does not log max_connections refusals at these log levels; see *_limits_max_connections_refused.png

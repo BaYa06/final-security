@@ -1,0 +1,5 @@
+mosquitto  | 1796570594: Client bench-pub-limits-2 [192.168.128.10:33985] disconnected.
+mosquitto  | 1796570595: Client bench-sub-limits-2 [192.168.128.10:57591] disconnected.
+mosquitto  | 1796570600: Client auto-4470880D-4EFF-5B13-6AC3-E540B72D70BF [192.168.128.10:52348] disconnected.
+mosquitto  | 1796570679: Client flood-2000 [192.168.128.20:58769] disconnected: connection closed by client.
+mosquitto  | 1796570723: Client auto-811AB760-47AF-B792-C0EB-30581428548A [192.168.128.20:41270] disconnected: oversize packet.

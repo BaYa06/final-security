@@ -1,0 +1,1 @@
+sensor-05 messages delivered to a subscriber in 40 s: 72727

@@ -1,0 +1,4 @@
+Client null sending CONNECT
+Client (null) received CONNACK (0)
+Client null sending PUBLISH (d0, q0, r0, m1, 'sensors/sensor-05/telemetry', ... (2000 bytes))
+Client null sending DISCONNECT

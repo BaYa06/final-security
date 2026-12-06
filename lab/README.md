@@ -33,3 +33,9 @@ Set MQTT_PORT=8883 and MQTT_TLS=1 in .env (see .env.example). Plain 1883 is then
 For mtls and limits also set MQTT_CLIENT_CERTS=1; measure with --cert/--key from secrets/clients/bench.*
 Measurement over TLS:
     .venv/bin/python lab/bench/measure.py --stage tls --run 1 --port 8883 --cafile lab/broker/certs/ca.crt --user bench --password <from secrets>
+
+## limits stage
+Broker limits are in broker/config/limits.conf (max_connections, max_packet_size, queues).
+Mosquitto has no per-client message-rate limit, so a per-source byte-rate limit is applied
+with iptables (DOCKER-USER chain, lab interface only):
+    ./scripts/limits_firewall.sh on     # off to remove; rules do not survive a reboot
