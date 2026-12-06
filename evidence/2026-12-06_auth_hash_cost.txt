@@ -1,0 +1,6 @@
+# 2026-12-06 auth: cost of one password hash (explains part of connect_ms baseline -> auth)
+passwd hash type (prefix): $7$ = PBKDF2-SHA512
+iterations: 20000
+python hashlib (OpenSSL) on broker VM: 10.432 ms per hash, mean of 20
+connect_ms mean: baseline 1.48, auth 16.09 (results/connect.csv) -> difference ~14.6 ms
+note: hash measured in Python on the VM, not inside Mosquitto; remainder ~4 ms not explained
