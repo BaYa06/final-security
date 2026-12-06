@@ -1,0 +1,8 @@
+mosquitto  | 1796569725: Client auto-7E17050B-A4B7-849B-C10F-DB4B423D1824 [192.168.128.10:41350] disconnected.
+mosquitto  | 1796569727: Client auto-AF5C3ACC-ED2C-82C3-E75B-0D60CB7E195E [192.168.128.10:41362] disconnected: connection closed by client.
+mosquitto  | 1796569772: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+mosquitto  | 1796569772: Client 192.168.128.20 [192.168.128.20:57706] disconnected: Protocol error.
+mosquitto  | 1796569772: OpenSSL Error while trying to get the error[0]: error:0A000086:SSL routines::certificate verify failed
+mosquitto  | 1796569772: Client 192.168.128.20 [192.168.128.20:57720] disconnected: Protocol error.
+mosquitto  | 1796569772: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+mosquitto  | 1796569772: Client 192.168.128.20 [192.168.128.20:57722] disconnected: Protocol error.

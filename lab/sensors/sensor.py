@@ -8,6 +8,8 @@ RATE = float(os.getenv("RATE_HZ", "1"))
 CREDS_FILE = os.getenv("CREDS_FILE", "/run/creds/credentials.txt")
 TLS = os.getenv("MQTT_TLS", "0") == "1"
 CA_FILE = os.getenv("CA_FILE", "/run/certs/ca.crt")
+CLIENT_CERTS = os.getenv("MQTT_CLIENT_CERTS", "0") == "1"
+CLIENT_DIR = os.getenv("CLIENT_CERT_DIR", "/run/clients")
 
 def password_for(user):
     """Look up this device's password in the mounted credentials file (user:password per line)."""
@@ -27,7 +29,10 @@ def make_client(cid):
     if pw:
         c.username_pw_set(cid, pw)   # username = device id
     if TLS:
-        c.tls_set(ca_certs=CA_FILE)  # verify the broker certificate against our lab CA
+        cert = f"{CLIENT_DIR}/{cid}.crt" if CLIENT_CERTS else None
+        key = f"{CLIENT_DIR}/{cid}.key" if CLIENT_CERTS else None
+        # verify the broker against our lab CA; in mtls also prove our own identity
+        c.tls_set(ca_certs=CA_FILE, certfile=cert, keyfile=key)
     def on_connect(cl, userdata, flags, rc, props):
         print(f"[{cid}] connect: {rc}", flush=True)
     c.on_connect = on_connect

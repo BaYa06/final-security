@@ -22,6 +22,7 @@ services:
       BROKER_HOST: mosquitto
       BROKER_PORT: ${MQTT_PORT:-1883}
       MQTT_TLS: ${MQTT_TLS:-0}
+      MQTT_CLIENT_CERTS: ${MQTT_CLIENT_CERTS:-0}
       CA_FILE: /run/certs/ca.crt
       N_SENSORS: 5
       RATE_HZ: 1
@@ -29,6 +30,7 @@ services:
     volumes:
       - ./secrets/credentials.txt:/run/creds/credentials.txt:ro
       - ./broker/certs/ca.crt:/run/certs/ca.crt:ro
+      - ./secrets/clients:/run/clients:ro
     depends_on: [mosquitto]
     networks:
       lab:

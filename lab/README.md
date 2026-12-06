@@ -9,6 +9,7 @@ Stages are cumulative: baseline -> auth -> acl -> tls -> mtls -> limits.
     ./scripts/make_passwd.sh       # hashes them into broker/config/passwd
     ./scripts/install_acl.sh       # runtime copy of the ACL owned by the broker user
     ./scripts/make_certs.sh        # lab CA (key in secrets/) + broker certificate for 192.168.128.10
+    ./scripts/make_client_certs.sh # one client certificate per account (CN = username), for mtls/limits
     cp .env.example .env           # set STAGE=baseline|auth|acl|tls|mtls|limits
     docker compose up -d --build
 
@@ -29,5 +30,6 @@ Templates: secrets/credentials.txt.example, .env.example.
 
 ## TLS stages (tls, mtls, limits)
 Set MQTT_PORT=8883 and MQTT_TLS=1 in .env (see .env.example). Plain 1883 is then closed.
+For mtls and limits also set MQTT_CLIENT_CERTS=1; measure with --cert/--key from secrets/clients/bench.*
 Measurement over TLS:
     .venv/bin/python lab/bench/measure.py --stage tls --run 1 --port 8883 --cafile lab/broker/certs/ca.crt --user bench --password <from secrets>

@@ -33,3 +33,8 @@ Synthetic accounts only. Delete captures and logs after grades are released (cou
 | *_tls_capture.pcapng, *_tls_protocol_hierarchy.txt, *_tls_no_plaintext.txt, *_tls_kali_no_plaintext.png | tls | capture contains only TLS, no MQTT layer; password found 0 times (vs 3 in the auth capture) |
 | *_tls_stolen_password_still_reads.txt | tls | with the public CA cert and a stolen password the attacker can still read: TLS does not authenticate clients |
 | *_tls_operator_cmd_sent.txt, *_tls_valve_log_no_close.txt | tls | operator's CLOSE over TLS (14:56:04) still dropped by the ACL |
+| *_mtls_legit_operator_reads.txt | mtls | legitimate operator with its own certificate still reads |
+| *_mtls_stolen_password_refused.txt | mtls | stolen password without a client certificate: connection lost (broker: peer did not return a certificate) |
+| *_mtls_forged_cert_refused.txt | mtls | self-made certificate with CN=operator: refused (broker: certificate verify failed) |
+| *_mtls_server_requests_client_cert.txt | mtls | broker accepts only client certificates issued by CN=P13 Lab CA |
+| *_mtls_broker_rejections.txt | mtls | broker log with the reason for each rejected attempt from 192.168.128.20 |
