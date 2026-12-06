@@ -14,3 +14,6 @@ tls,3,1.82,0.57,sent=600;lost=0;p95_ms=2.62;warmup=10
 mtls,1,2.00,0.52,sent=600;lost=0;p95_ms=2.95;warmup=10
 mtls,2,1.74,0.48,sent=600;lost=0;p95_ms=2.47;warmup=10
 mtls,3,1.83,0.52,sent=600;lost=0;p95_ms=2.57;warmup=10
+limits,1,1.79,0.54,sent=600;lost=0;p95_ms=2.41;warmup=10
+limits,2,1.89,0.54,sent=600;lost=0;p95_ms=2.63;warmup=10
+limits,3,1.77,0.49,sent=600;lost=0;p95_ms=2.31;warmup=10

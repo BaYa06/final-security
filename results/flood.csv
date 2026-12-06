@@ -3,3 +3,6 @@ baseline,1,1.46,1.26,sent=300;lost=0;p95_ms=2.55;warmup=10;flood_rate=100
 baseline,2,0.47,1.19,sent=300;lost=0;p95_ms=0.77;warmup=10;flood_rate=500
 baseline,3,0.32,2.48,sent=300;lost=0;p95_ms=0.47;warmup=10;flood_rate=1000
 baseline,4,0.70,4.71,sent=300;lost=0;p95_ms=0.65;warmup=10;flood_rate=2000
+mtls,1,0.38,8.71,sent=300;lost=0;p95_ms=0.57;warmup=10;flood_rate=2000;scenario=compromised_device
+limits,1,1.34,4.42,sent=300;lost=0;p95_ms=1.17;warmup=10;flood_rate=2000;scenario=compromised_device
+limits,2,0.42,0.52,sent=300;lost=0;p95_ms=0.73;warmup=10;flood_rate=2000;scenario=compromised_device;fw=bytes32kb
