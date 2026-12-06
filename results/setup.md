@@ -6,4 +6,4 @@
   (same clock, so no time sync needed); latency = receive time - send time
 - Broker CPU: psutil cpu_percent of the mosquitto process, sampled every 1 s, averaged per run
 - Runs: 3 per stage, 10 s pause between runs
-- Script: bench/measure.py
+- Script: lab/bench/measure.py (first 10 messages per run excluded from latency_ms, raw keeps all)
