@@ -1,0 +1,8 @@
+# Pinned to the versions tested on 2026-12-05 (Python 3.12.5, macOS x86_64).
+# macOS: xgboost also needs the OpenMP runtime: brew install libomp
+pandas==3.1.2
+scikit-learn==1.9.1
+xgboost==3.4.1
+matplotlib==3.11.2
+seaborn==0.13.2
+joblib==1.6.0

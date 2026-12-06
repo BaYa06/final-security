@@ -1,0 +1,43 @@
+Leakage check: {
+  "train_rows": 231646,
+  "train_duplicate_rows": 152519,
+  "test_rows": 99290,
+  "test_rows_seen_in_train": 69092,
+  "test_rows_seen_in_train_pct": 69.59,
+  "seen_in_train_pct_by_class": {
+    "bruteforce": 78.63,
+    "dos": 31.2,
+    "flood": 65.76,
+    "legitimate": 98.43,
+    "malformed": 72.48,
+    "slowite": 76.89
+  },
+  "feature_vectors_with_conflicting_labels": 1336,
+  "test_rows_ambiguous": 35037,
+  "test_rows_ambiguous_pct": 35.29
+}
+binary     logreg        official n= 99290 acc=0.7764 f1_macro=0.7714 false_alarm=0.3711
+binary     logreg        unseen   n= 30198 acc=0.9516 f1_macro=0.7454 false_alarm=0.0000
+binary     logreg        unambiguous n= 64253 acc=0.9594 f1_macro=0.9594 false_alarm=0.0000
+                         train 1.9s, inference 0.05s
+binary     random_forest official n= 99290 acc=0.9538 f1_macro=0.9538 false_alarm=0.0129
+binary     random_forest unseen   n= 30198 acc=0.9997 f1_macro=0.9974 false_alarm=0.0000
+binary     random_forest unambiguous n= 64253 acc=0.9999 f1_macro=0.9999 false_alarm=0.0000
+                         train 5.9s, inference 0.11s
+binary     xgboost       official n= 99290 acc=0.9534 f1_macro=0.9533 false_alarm=0.0129
+binary     xgboost       unseen   n= 30198 acc=0.9982 f1_macro=0.9831 false_alarm=0.0000
+binary     xgboost       unambiguous n= 64253 acc=0.9992 f1_macro=0.9992 false_alarm=0.0000
+                         train 5.0s, inference 0.12s
+multiclass logreg        official n= 99290 acc=0.8047 f1_macro=0.5534 false_alarm=0.0000
+multiclass logreg        unseen   n= 30198 acc=0.9426 f1_macro=0.6334 false_alarm=0.0000
+multiclass logreg        unambiguous n= 64253 acc=0.9524 f1_macro=0.7670 false_alarm=0.0000
+                         train 28.1s, inference 0.03s
+multiclass random_forest official n= 99290 acc=0.9214 f1_macro=0.7760 false_alarm=0.0129
+multiclass random_forest unseen   n= 30198 acc=0.9848 f1_macro=0.9162 false_alarm=0.0000
+multiclass random_forest unambiguous n= 64253 acc=0.9934 f1_macro=0.9607 false_alarm=0.0000
+                         train 8.2s, inference 0.22s
+multiclass xgboost       official n= 99290 acc=0.9234 f1_macro=0.7831 false_alarm=0.0129
+multiclass xgboost       unseen   n= 30198 acc=0.9860 f1_macro=0.9172 false_alarm=0.0000
+multiclass xgboost       unambiguous n= 64253 acc=0.9933 f1_macro=0.9595 false_alarm=0.0000
+                         train 11.6s, inference 0.48s
+Saved results/metrics.json, results/confusion_*.png, models/*.joblib

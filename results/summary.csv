@@ -1,0 +1,7 @@
+stage,n_runs,latency_ms_n,latency_ms_mean,latency_ms_std,cpu_percent_n,cpu_percent_mean,cpu_percent_std
+baseline,3,3,1.2233333333333334,0.1747378989610821,3,0.3166666666666667,0.03214550253664318
+auth,0,0,,,0,,
+acl,0,0,,,0,,
+tls,0,0,,,0,,
+mtls,0,0,,,0,,
+limits,0,0,,,0,,

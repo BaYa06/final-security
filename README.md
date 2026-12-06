@@ -1,0 +1,30 @@
+# P13 MQTT-Lock: securing an IoT broker
+
+Mini-project for the course Cyber Attacks and Defences.
+
+## Layout
+- `ml/` – ML part (dataset exploration, training, plots); dependencies in `ml/requirements.txt`
+- `results/` – measurement results (`results.csv`, `setup.md`), metrics and figures
+- `evidence/` – screenshots, logs, captures from the lab
+- `docs/` – report skeleton, slides outline, related work table
+- `data/` – MQTTset dataset (not committed, see `.gitignore`)
+- `models/` – trained models (not committed)
+
+## results.csv format (agreed with A)
+Columns in order: `stage,run,latency_ms,cpu_percent,notes`.
+`stage` is one of: baseline, auth, acl, tls, mtls, limits. At least 3 runs per stage.
+Dot as decimal separator, UTF-8. Rows with `notes=EXAMPLE_REMOVE` are templates and are ignored by `ml/plots.py`.
+
+## Setup
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r ml/requirements.txt
+```
+
+## Run
+```bash
+.venv/bin/python ml/explore.py archive/Data/FINAL_CSV/train70_reduced.csv  # dataset overview
+.venv/bin/python ml/train.py    # models -> results/metrics.json, results/confusion_*.png, models/
+.venv/bin/python ml/plots.py    # figures -> results/figures/, results/summary.csv, results/summary.md
+```
