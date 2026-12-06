@@ -1,0 +1,6 @@
+sensors/sensor-01/telemetry {"sensor": "sensor-01", "seq": 1522, "ts": 1796567491.702843, "temp": 24.64, "hum": 30.7}
+sensors/sensor-01/telemetry {"sensor": "sensor-01", "seq": 1523, "ts": 1796567492.7035353, "temp": 22.36, "hum": 58.0}
+sensors/sensor-01/telemetry {"sensor": "sensor-01", "seq": 1524, "ts": 1796567493.7044291, "temp": 26.14, "hum": 37.4}
+sensors/sensor-01/telemetry {"sensor": "sensor-01", "seq": 1525, "ts": 1796567494.7055545, "temp": 19.87, "hum": 49.4}
+sensors/sensor-01/telemetry {"sensor": "sensor-01", "seq": 1526, "ts": 1796567495.7080696, "temp": 18.45, "hum": 57.5}
+Timed out

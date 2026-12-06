@@ -1,0 +1,23 @@
+# Stage acl: least-privilege topic access. Anything not listed is denied.
+
+# every device may publish only its own telemetry (%u = its username)
+pattern write sensors/%u/telemetry
+
+# actuator: reads its commands, reports its state
+user valve-01
+topic read actuators/valve-01/cmd
+topic write actuators/valve-01/state
+
+# legitimate control station: the only account allowed to send commands
+user controller
+topic write actuators/valve-01/cmd
+topic read actuators/valve-01/state
+
+# human operator (dashboard): read-only, no commands, no $SYS
+user operator
+topic read sensors/#
+topic read actuators/+/state
+
+# measurement client: only its own probe topics
+user bench
+topic readwrite bench/probe/#

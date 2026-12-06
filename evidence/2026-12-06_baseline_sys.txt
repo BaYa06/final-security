@@ -1,0 +1,2 @@
+$SYS/broker/version mosquitto version 2.1.4
+$SYS/broker/clients/connected 6

@@ -1,0 +1,72 @@
+# Nmap 7.991 scan initiated Sun Dec  6 01:42:30 2026 as: /usr/lib/nmap/nmap --privileged -p 1883 --script mqtt-subscribe -oN 2026-12-06_baseline_nmap_mqtt.txt 192.168.128.10
+Nmap scan report for 192.168.128.10 (192.168.128.10)
+Host is up (0.00067s latency).
+
+PORT     STATE SERVICE
+1883/tcp open  mosquitto version 2.1.4
+| mqtt-subscribe: 
+|   Topics and their most recent payloads: 
+|     sensors/sensor-05/telemetry: {"sensor": "sensor-05", "seq": 702, "ts": 1796550155.6049652, "temp": 18.84, "hum": 32.5}
+|     sensors/sensor-04/telemetry: {"sensor": "sensor-04", "seq": 701, "ts": 1796550154.6033254, "temp": 20.6, "hum": 45.5}
+|     $SYS/broker/bytes/sent: 5761
+|     $SYS/broker/load/connections/5min: 0.59
+|     $SYS/broker/clients/connected: 7
+|     sensors/sensor-02/telemetry: {"sensor": "sensor-02", "seq": 701, "ts": 1796550154.601351, "temp": 19.17, "hum": 32.6}
+|     $SYS/broker/load/connections/1min: 1.84
+|     sensors/sensor-01/telemetry: {"sensor": "sensor-01", "seq": 701, "ts": 1796550154.774449, "temp": 20.29, "hum": 33.4}
+|     $SYS/broker/version: mosquitto version 2.1.4
+|     $SYS/broker/load/sockets/5min: 0.59
+|     $SYS/broker/publish/messages/sent: 111
+|     $SYS/broker/load/bytes/received/1min: 35964.26
+|     $SYS/broker/load/messages/sent/5min: 25.05
+|     $SYS/broker/clients/maximum: 7
+|     $SYS/broker/uptime: 593 seconds
+|     $SYS/broker/publish/messages/received: 2950
+|     $SYS/broker/heap/maximum: 879562
+|     $SYS/broker/load/publish/dropped/15min: 0.00
+|     $SYS/broker/load/publish/received/5min: 257.72
+|     $SYS/broker/clients/total: 7
+|     $SYS/broker/load/publish/sent/1min: 70.00
+|     $SYS/broker/store/messages/bytes: 235
+|     $SYS/broker/load/connections/15min: 0.38
+|     $SYS/broker/load/publish/dropped/1min: 0.00
+|     $SYS/broker/bytes/received: 353372
+|     $SYS/broker/retained messages/count: 56
+|     $SYS/broker/connections/socket/count: 9
+|     $SYS/broker/clients/expired: 0
+|     $SYS/broker/publish/bytes/received: 261429
+|     $SYS/broker/publish/bytes/sent: 1751
+|     $SYS/broker/packet/out/bytes: 0
+|     $SYS/broker/publish/messages/dropped: 0
+|     $SYS/broker/load/messages/received/1min: 314.48
+|     $SYS/broker/packet/out/count: 0
+|     $SYS/broker/load/sockets/15min: 0.38
+|     $SYS/broker/messages/stored: 56
+|     $SYS/broker/messages/sent: 230
+|     $SYS/broker/load/bytes/sent/5min: 873.49
+|     $SYS/broker/load/publish/received/15min: 144.17
+|     $SYS/broker/load/bytes/received/15min: 17268.76
+|     $SYS/broker/load/messages/received/5min: 268.64
+|     $SYS/broker/load/publish/sent/15min: 5.35
+|     $SYS/broker/load/messages/sent/15min: 11.06
+|     $SYS/broker/messages/received: 3076
+|     $SYS/broker/load/publish/sent/5min: 15.31
+|     $SYS/broker/load/messages/received/15min: 150.28
+|     $SYS/broker/load/publish/dropped/5min: 0.00
+|     $SYS/broker/load/bytes/sent/15min: 317.73
+|     $SYS/broker/store/messages/count: 56
+|     $SYS/broker/load/sockets/1min: 1.84
+|     $SYS/broker/subscriptions/count: 3
+|     $SYS/broker/clients/disconnected: 0
+|     $SYS/broker/heap/current: 872285
+|     $SYS/broker/clients/inactive: 0
+|     $SYS/broker/load/bytes/sent/1min: 3884.08
+|     $SYS/broker/load/bytes/received/5min: 30868.92
+|     $SYS/broker/clients/active: 7
+|     $SYS/broker/shared_subscriptions/count: 0
+|     sensors/sensor-03/telemetry: {"sensor": "sensor-03", "seq": 701, "ts": 1796550154.602001, "temp": 20.73, "hum": 57.9}
+|     $SYS/broker/load/publish/received/1min: 299.90
+|_    $SYS/broker/load/messages/sent/1min: 79.06
+MAC Address: 22:09:BF:07:55:5F (Unknown)
+
+# Nmap done at Sun Dec  6 01:42:35 2026 -- 1 IP address (1 host up) scanned in 5.49 seconds

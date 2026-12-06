@@ -1,0 +1,4 @@
+sensors  | 2026-12-06T14:17:54.561978471Z [valve-01] command received: CLOSE
+sensors  | 2026-12-06T14:21:55.595197518Z [valve-01] connect: Success
+sensors  | 2026-12-06T14:21:55.595365394Z [valve-01] listening on actuators/valve-01/cmd
+sensors  | 2026-12-06T14:21:59.960732142Z [valve-01] command received: OPEN

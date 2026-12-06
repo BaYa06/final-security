@@ -1,0 +1,15 @@
+sensors/sensor-01/telemetry {"sensor": "sensor-01", "seq": 708, "ts": 1796550161.7969213, "temp": 25.53, "hum": 48.0}
+sensors/sensor-02/telemetry {"sensor": "sensor-02", "seq": 709, "ts": 1796550162.8060076, "temp": 22.01, "hum": 58.6}
+sensors/sensor-04/telemetry {"sensor": "sensor-04", "seq": 709, "ts": 1796550162.8058465, "temp": 20.49, "hum": 31.4}
+sensors/sensor-03/telemetry {"sensor": "sensor-03", "seq": 709, "ts": 1796550162.8061285, "temp": 27.0, "hum": 30.9}
+sensors/sensor-05/telemetry {"sensor": "sensor-05", "seq": 709, "ts": 1796550162.8046489, "temp": 20.92, "hum": 42.1}
+sensors/sensor-01/telemetry {"sensor": "sensor-01", "seq": 709, "ts": 1796550162.8066237, "temp": 26.46, "hum": 35.0}
+sensors/sensor-01/telemetry {"sensor": "sensor-01", "seq": 710, "ts": 1796550163.8071437, "temp": 18.57, "hum": 35.1}
+sensors/sensor-04/telemetry {"sensor": "sensor-04", "seq": 710, "ts": 1796550163.8091183, "temp": 18.2, "hum": 41.4}
+sensors/sensor-03/telemetry {"sensor": "sensor-03", "seq": 710, "ts": 1796550163.808179, "temp": 23.04, "hum": 31.6}
+sensors/sensor-05/telemetry {"sensor": "sensor-05", "seq": 710, "ts": 1796550163.806615, "temp": 24.31, "hum": 52.7}
+sensors/sensor-02/telemetry {"sensor": "sensor-02", "seq": 710, "ts": 1796550163.8114421, "temp": 21.92, "hum": 32.0}
+sensors/sensor-03/telemetry {"sensor": "sensor-03", "seq": 711, "ts": 1796550164.8097599, "temp": 26.61, "hum": 54.9}
+sensors/sensor-01/telemetry {"sensor": "sensor-01", "seq": 711, "ts": 1796550164.8092017, "temp": 25.68, "hum": 51.0}
+sensors/sensor-04/telemetry {"sensor": "sensor-04", "seq": 711, "ts": 1796550164.8112993, "temp": 23.63, "hum": 51.2}
+sensors/sensor-05/telemetry {"sensor": "sensor-05", "seq": 711, "ts": 1796550164.811031, "temp": 25.17, "hum": 41.3}

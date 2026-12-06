@@ -6,6 +6,7 @@ services:
     volumes:
       - ./broker/config/${STAGE:-baseline}.conf:/mosquitto/config/mosquitto.conf:ro
       - ./broker/config/passwd:/mosquitto/config/passwd:ro
+      - ./broker/config/acl.installed:/mosquitto/config/acl:ro
     ports:
       - "192.168.128.10:1883:1883"
     networks:

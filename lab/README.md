@@ -7,6 +7,7 @@ Stages are cumulative: baseline -> auth -> acl -> tls -> mtls -> limits.
     cd lab
     ./scripts/make_creds.sh        # creates secrets/credentials.txt (random device passwords)
     ./scripts/make_passwd.sh       # hashes them into broker/config/passwd
+    ./scripts/install_acl.sh       # runtime copy of the ACL owned by the broker user
     cp .env.example .env           # set STAGE=baseline|auth|acl|tls|mtls|limits
     docker compose up -d --build
 

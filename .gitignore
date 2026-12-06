@@ -12,3 +12,4 @@ lab/broker/config/passwd
 lab/broker/certs/
 lab/.env
 results/*.bak
+lab/broker/config/acl.installed

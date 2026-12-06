@@ -1,0 +1,3 @@
+sensors/sensor-04/telemetry {"sensor": "sensor-04", "seq": 1521, "ts": 1796567490.6943457, "temp": 24.73, "hum": 45.9}
+sensors/sensor-02/telemetry {"sensor": "sensor-02", "seq": 1521, "ts": 1796567490.6963565, "temp": 20.12, "hum": 47.1}
+sensors/sensor-03/telemetry {"sensor": "sensor-03", "seq": 1521, "ts": 1796567490.6970634, "temp": 19.31, "hum": 48.4}
