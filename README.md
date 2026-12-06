@@ -14,6 +14,8 @@ Mini-project for the course Cyber Attacks and Defences.
 Columns in order: `stage,run,latency_ms,cpu_percent,notes`.
 `stage` is one of: baseline, auth, acl, tls, mtls, limits. At least 3 runs per stage.
 Dot as decimal separator, UTF-8. Rows with `notes=EXAMPLE_REMOVE` are templates and are ignored by `ml/plots.py`.
+`latency_ms` is the mean per run excluding the first 10 messages (warm-up); raw files keep all messages.
+Stages are cumulative. Connection time is in `results/connect.csv` (`stage,run,connect_ms,notes`). Full rules: `CLAUDE.md`.
 
 ## Setup
 ```bash

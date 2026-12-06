@@ -6,7 +6,13 @@
 ## Шаг 0. Формат обмена с A
 - [x] Создать структуру папок (ml/, results/, evidence/, docs/, plan.md, AI_USE.md, README.md)
 - [x] Шаблон results/results.csv: stage, run, latency_ms, cpu_percent, notes (примеры помечены EXAMPLE_REMOVE)
-- [~] A заполняет results.csv: файлы перенесены в results/ (results.csv, setup.md, versions.md, raw/), есть только baseline (3 прогона); ждём auth, acl, tls, mtls, limits
+- [~] A заполняет results.csv. Текущие данные в results/ УСТАРЕЛИ (баг: flood-тест перезаписал raw baseline). A заменит свои файлы: готовы baseline и auth; ждём acl, tls, mtls, limits
+- [x] Решено (2026-12-06): этапы кумулятивные; прогрев = первые 10 сообщений не входят в latency_ms на всех этапах
+- [ ] A проверяет прогрев на tls (первые 20 значений raw); если длиннее 10, меняем для всех этапов
+- [ ] A: results/connect.csv (stage,run,connect_ms,notes) для всех этапов
+- [ ] A: код лаборатории в lab/ (секреты в .gitignore, шаблоны *.example)
+- [ ] Решить: нужен ли график flood-теста (results/flood.csv) в отчёте
+- [ ] B: добавить connect.csv в plots.py, когда появятся данные
 - [x] A написала условия прогонов (results/setup.md) и версии (results/versions.md, 1 поле не заполнено)
 
 ## Шаг 1. Окружение
@@ -51,7 +57,7 @@
 
 ## Шаг 6. Каркас отчёта (docs/report_skeleton.md)
 - [x] 12 разделов по требованиям курса; Evaluation и Discussion только заголовки + вопросы-подсказки
-- [ ] Решить с A: где ML-часть (сейчас 7.7 и 8.4), кто пишет какие разделы, этапы кумулятивные?
+- [ ] Решить с A: где ML-часть (сейчас 7.7 и 8.4), кто пишет какие разделы (этапы кумулятивные: решено)
 - [ ] Уточнить у преподавателя: входят ли приложения в лимит 8–12 страниц
 
 ## Шаг 7. Слайды (docs/slides_outline.md)

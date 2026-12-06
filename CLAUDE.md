@@ -21,20 +21,37 @@
 8. Перед созданием файлов вне структуры ниже спрашивать. Не делать commit/push без команды человека.
 
 ## Структура
-- `ml/` explore.py, train.py, plots.py, requirements.txt
-- `results/` results.csv, setup.md, versions.md, raw/, metrics.json, confusion_*.png, figures/, summary.csv/.md
-- `evidence/` скриншоты, логи, pcap из лаборатории
+- `lab/` (A) docker-compose, конфиги брокера, симулятор датчиков, bench/measure.py.
+  Пароли и ключи не в git: конкретные пути в .gitignore, в git только шаблоны `*.example` + инструкция генерации.
+- `ml/` (B) explore.py, train.py, plots.py, requirements.txt
+- `results/`, у каждого файла один владелец, чужие файлы не трогать:
+  - A: results.csv, connect.csv, flood.csv, setup.md, versions.md, raw/
+  - B: metrics.json, confusion_*.png, figures/, summary.csv, summary.md, train_log.txt
+    (генерируются ml/train.py и ml/plots.py; перегенерирует и коммитит B)
+- `evidence/` (A) скриншоты, логи, pcap из лаборатории
 - `docs/` report_skeleton.md, slides_outline.md, related_work_table.md
 - `plan.md` план и статус, `AI_USE.md` журнал использования ИИ
 - Не в git: `archive/` (датасет MQTTset, 8.9 ГБ, скачивается с Kaggle), `models/`, `.venv/`
 
-## Формат обмена A → B: results/results.csv
-Колонки по порядку: `stage,run,latency_ms,cpu_percent,notes`.
-- stage только из: baseline, auth, acl, tls, mtls, limits; минимум 3 прогона на этап
-- десятичные через точку, UTF-8; сырые замеры в `results/raw/<stage>_run<N>.csv`
-- условия прогонов в `results/setup.md`, версии в `results/versions.md`
+## Формат обмена A → B
+Этапы кумулятивные: baseline → auth → acl (= auth + ACL) → tls (= auth + ACL + TLS) → mtls → limits.
+Общее: stage только из списка выше; минимум 3 прогона на этап; десятичные через точку; UTF-8.
+Условия прогонов в `results/setup.md`, версии в `results/versions.md`.
+
+**results/results.csv**: `stage,run,latency_ms,cpu_percent,notes`
+- `latency_ms` = среднее задержки сообщений за прогон БЕЗ первых 10 сообщений (прогрев, ~1 с);
+  в raw хранятся все сообщения: `results/raw/<stage>_run<N>.csv`
+- правило прогрева одно для всех этапов, зафиксировано заранее (решение A и B, 2026-12-06).
+  Если на каком-то этапе прогрев длиннее 10, меняется число для ВСЕХ этапов и пересчитывается из raw, с записью в setup.md
 - строки с `notes=EXAMPLE_REMOVE` игнорируются ml/plots.py
-- `latency_ms` = среднее задержки сообщений за прогон (см. setup.md)
+
+**results/connect.csv**: `stage,run,connect_ms,notes`
+- `connect_ms` = среднее время подключения за прогон (connect → CONNACK) по N подключениям; N и метод в setup.md
+- raw: `results/raw/connect_<stage>_run<N>.csv`
+- нужен, т.к. основной замер держит соединение открытым и не видит стоимость handshake (важно для tls/mtls)
+
+**results/flood.csv**: отдельный flood-тест (100–2000 msg/s), формат как results.csv, `notes` содержит `flood_rate=…`.
+ml/plots.py его пока не читает; график по flood_rate добавить, если он пойдёт в отчёт.
 
 ## Принятые решения по ML (B, 2026-12-05)
 - Датасет: MQTTset, готовое разделение `archive/Data/FINAL_CSV/train70_reduced.csv` / `test30_reduced.csv` (50:50 legitimate/attack).
@@ -44,8 +61,8 @@
   unambiguous (вектор имеет одну метку в данных). Подробности в results/metrics.json → data.leakage.
 
 ## Открытые вопросы
-См. plan.md (раздел с [ ] и [~]). Ключевые: недостающие этапы замеров, правило прогрева (первое сообщение 15–24 мс),
-кумулятивные ли этапы, скрипт bench/measure.py в репозитории.
+См. plan.md (раздел с [ ] и [~]). Ключевые: недостающие этапы замеров (acl, tls, mtls, limits),
+connect.csv, код лаборатории в lab/, пойдёт ли flood-тест в отчёт.
 
 ## Команды
 ```bash

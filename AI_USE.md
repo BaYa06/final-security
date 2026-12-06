@@ -18,3 +18,4 @@
 | 2026-12-06 | Проверил p13-results/ от A: формат results.csv верный, сверил latency_ms и p95 с raw/*.csv (совпадают; latency_ms = среднее по 600 сообщениям, включая первое 15–24 мс), пробный прогон plots.py во временную папку (работает, не хватает 5 этапов) | TODO |
 | 2026-12-06 | По моей просьбе скопировал файлы A из p13-results/ в results/ (results.csv заменил шаблон, + setup.md, versions.md, raw/), сверил побайтно (cmp/diff), удалил p13-results/; запустил plots.py: построены графики baseline, summary.csv/md | TODO |
 | 2026-12-06 | Создал CLAUDE.md (контекст и правила для Claude у A), git init, первый коммит и push в github.com/BaYa06/final-security по моей команде | TODO |
+| 2026-12-06 | По моему подтверждению записал договорённости с A в CLAUDE.md, README, plan.md, report_skeleton.md: кумулятивные этапы, прогрев 10 сообщений, формат connect.csv, flood.csv, lab/, владельцы файлов в results/ | TODO |
