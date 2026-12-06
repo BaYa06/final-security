@@ -1,0 +1,3 @@
+MQTT packets with a readable password: 0
+'sunshine' found in TLS capture:  0
+'sunshine' found in auth capture: 3

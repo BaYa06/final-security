@@ -7,8 +7,9 @@ services:
       - ./broker/config/${STAGE:-baseline}.conf:/mosquitto/config/mosquitto.conf:ro
       - ./broker/config/passwd:/mosquitto/config/passwd:ro
       - ./broker/config/acl.installed:/mosquitto/config/acl:ro
+      - ./broker/certs:/mosquitto/certs:ro
     ports:
-      - "192.168.128.10:1883:1883"
+      - "192.168.128.10:${MQTT_PORT:-1883}:${MQTT_PORT:-1883}"
     networks:
       lab:
         ipv4_address: 172.28.0.2
@@ -19,12 +20,15 @@ services:
     container_name: sensors
     environment:
       BROKER_HOST: mosquitto
-      BROKER_PORT: 1883
+      BROKER_PORT: ${MQTT_PORT:-1883}
+      MQTT_TLS: ${MQTT_TLS:-0}
+      CA_FILE: /run/certs/ca.crt
       N_SENSORS: 5
       RATE_HZ: 1
       CREDS_FILE: /run/creds/credentials.txt
     volumes:
       - ./secrets/credentials.txt:/run/creds/credentials.txt:ro
+      - ./broker/certs/ca.crt:/run/certs/ca.crt:ro
     depends_on: [mosquitto]
     networks:
       lab:

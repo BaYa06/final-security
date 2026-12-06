@@ -26,3 +26,10 @@ Synthetic accounts only. Delete captures and logs after grades are released (cou
 | *_acl_spoof_blocked.txt, *_acl_spoof_blocked.png | acl | spoofed sensor reading (99.9) is dropped |
 | *_acl_operator_cmd_sent.txt, *_acl_valve_log_no_close.txt, *_acl_valve_log*.png | auth->acl | operator's CLOSE executed at 14:17:54 (auth); after the switch to acl (reconnect 14:21:55) only controller's OPEN arrives, operator's CLOSE at 14:31:36 is silently dropped |
 | *_acl_containers.txt | acl | running containers at the acl stage |
+| *_tls_nmap.txt | tls | 1883 closed, only 8883 (ssl/mqtt) open |
+| *_tls_plain_1883_refused.txt, *_tls_plain_on_8883_fails.txt | tls | plain MQTT no longer possible on either port |
+| *_tls_untrusted_cert_refused.txt, *_tls_untrusted_cert_alert.txt, *_tls_wireshark_unknown_ca_alert.png | tls | client without the lab CA aborts with TLS alert 48 (Unknown CA): protection against a fake broker |
+| *_tls_cert_verification.txt | tls | openssl: verify code 19 with public CAs only, 0 (ok) with the lab CA; TLSv1.3 negotiated |
+| *_tls_capture.pcapng, *_tls_protocol_hierarchy.txt, *_tls_no_plaintext.txt, *_tls_kali_no_plaintext.png | tls | capture contains only TLS, no MQTT layer; password found 0 times (vs 3 in the auth capture) |
+| *_tls_stolen_password_still_reads.txt | tls | with the public CA cert and a stolen password the attacker can still read: TLS does not authenticate clients |
+| *_tls_operator_cmd_sent.txt, *_tls_valve_log_no_close.txt | tls | operator's CLOSE over TLS (14:56:04) still dropped by the ACL |

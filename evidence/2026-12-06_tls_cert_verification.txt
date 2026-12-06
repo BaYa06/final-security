@@ -1,0 +1,10 @@
+### client trusts only public CAs (/etc/ssl/certs):
+subject=CN=mqtt-broker
+issuer=CN=P13 Lab CA
+Verify return code: 19 (self-signed certificate in certificate chain)
+
+### client trusts our lab CA (ca.crt):
+subject=CN=mqtt-broker
+issuer=CN=P13 Lab CA
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
