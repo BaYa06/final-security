@@ -1,5 +1,5 @@
 # Lab versions (recorded 2026-12-06)
-- Host: macOS, UTM fill in: UTM -> About, Apple Silicon (arm64)
+- Host: macOS, UTM 4.7.5 (118), Apple Silicon (arm64)
 - Broker VM OS: Ubuntu 24.04.5 LTS, kernel 6.8.0-155-generic
 - Docker: Docker version 29.10.1, build c48360f
 - Docker Compose: 5.8.1
