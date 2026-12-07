@@ -11,8 +11,8 @@
 - [ ] A проверяет прогрев на tls (первые 20 значений raw); если длиннее 10, меняем для всех этапов
 - [ ] A: results/connect.csv (stage,run,connect_ms,notes) для всех этапов
 - [x] A: код лаборатории в lab/ (секреты в .gitignore, шаблоны *.example)
-- [ ] Решить: нужен ли график flood-теста (results/flood.csv) в отчёте
-- [ ] B: добавить connect.csv в plots.py, когда появятся данные
+- [x] График flood: results/figures/flood_rate_sweep.png, flood_compromised_device.png (2026-12-07)
+- [x] B: connect.csv в plots.py, график stage_connect_ms.png; все 6 этапов в summary.csv/md (2026-12-07)
 - [x] A написала условия прогонов (results/setup.md) и версии (results/versions.md, 1 поле не заполнено)
 
 ## Шаг 1. Окружение
@@ -53,7 +53,9 @@
 - [x] PNG в results/figures/, таблица results/summary.csv и results/summary.md
 - [x] Сообщение о недостающих этапах (в консоль и в summary.md)
 - [x] Тест на фейковых данных во временном файле (scratchpad), удалён
-- [ ] Перезапустить `python ml/plots.py`, когда A заполнит results.csv
+- [x] plots.py перезапущен на данных A (6 этапов), данные сверены с raw: 0 расхождений (2026-12-07)
+- [ ] Ответить A: ML-слой (рекомендация: офлайн) и файл для её разделов (рекомендация: docs/report_A_sections.md)
+- [ ] A: добавить fw=… в notes limits run 1 (flood.csv), если нужна подпись правила на графике
 
 ## Шаг 6. Каркас отчёта (docs/report_skeleton.md)
 - [x] 12 разделов по требованиям курса; Evaluation и Discussion только заголовки + вопросы-подсказки

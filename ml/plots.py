@@ -1,12 +1,14 @@
 """Summarise A's broker measurements and the ML metrics into figures and tables.
 
 Reads  results/results.csv  (stage,run,latency_ms,cpu_percent,notes)
+       results/connect.csv  (stage,run,connect_ms,notes; notes has sock_ms=...)
+       results/flood.csv    (same columns as results.csv; notes has flood_rate=, scenario=, fw=)
        results/metrics.json (written by ml/train.py)
 Writes <out>/figures/*.png, <out>/summary.csv, <out>/summary.md
 
 Usage:
     python ml/plots.py
-    python ml/plots.py --results other.csv --out /tmp/test   # for testing
+    python ml/plots.py --results other.csv --connect other_c.csv --out /tmp/test   # for testing
 """
 import argparse
 import json
@@ -20,7 +22,6 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 STAGES = ["baseline", "auth", "acl", "tls", "mtls", "limits"]  # agreed order with A
-COLUMNS = ["stage", "run", "latency_ms", "cpu_percent", "notes"]
 MIN_RUNS = 3
 EXAMPLE_TAG = "EXAMPLE_REMOVE"
 
@@ -31,20 +32,28 @@ TEXT_2 = "#666666"
 GRID = "#e5e5e5"
 
 METRICS = {"latency_ms": "Latency (ms)", "cpu_percent": "Broker CPU (%)"}
+# sock_ms (TCP + TLS handshake) is part of connect_ms; it goes to the table, not to a figure
+CONNECT_METRICS = {"connect_ms": "Connect time to CONNACK (ms)", "sock_ms": "Socket ready (ms)"}
+CONNECT_PLOTTED = ["connect_ms"]
 
 
-def load_results(path):
+def load_results(path, metrics):
     """Return clean rows plus a list of human-readable problems."""
+    columns = ["stage", "run", *[m for m in metrics if m != "sock_ms"], "notes"]
+    empty = pd.DataFrame(columns=list(dict.fromkeys(columns + list(metrics))))  # no duplicate names
     problems = []
     if not path.exists():
-        return pd.DataFrame(columns=COLUMNS), [f"{path} not found"]
+        return empty, [f"{path} not found"]
 
     df = pd.read_csv(path, dtype={"notes": str})
-    if list(df.columns) != COLUMNS:
-        problems.append(f"columns are {list(df.columns)}, expected {COLUMNS}")
-        missing = [c for c in COLUMNS if c not in df.columns]
+    if list(df.columns) != columns:
+        problems.append(f"{path.name}: columns are {list(df.columns)}, expected {columns}")
+        missing = [c for c in columns if c not in df.columns]
         if missing:
-            return pd.DataFrame(columns=COLUMNS), problems
+            return empty, problems
+    if "sock_ms" in metrics:
+        # notes look like "n=50;...;sock_ms=9.897"
+        df["sock_ms"] = df["notes"].str.extract(r"sock_ms=([^;]+)", expand=False)
 
     # Template rows must never reach a figure
     is_example = df["notes"].fillna("").str.contains(EXAMPLE_TAG)
@@ -58,22 +67,22 @@ def load_results(path):
         df = df[df["stage"].isin(STAGES)]
 
     # A typo like "12,5" becomes NaN here instead of crashing; report it
-    for col in METRICS:
+    for col in metrics:
         before = df[col].notna().sum()
         df[col] = pd.to_numeric(df[col], errors="coerce")
         bad = before - df[col].notna().sum()
         if bad:
-            problems.append(f"{bad} non-numeric value(s) in {col} ignored")
+            problems.append(f"{path.name}: {bad} non-numeric value(s) in {col} ignored")
     return df, problems
 
 
-def summarise(df):
+def summarise(df, metrics):
     # Sample std (ddof=1): runs are a sample of possible runs; NaN when n=1
     rows = []
     for stage in STAGES:
         part = df[df["stage"] == stage]
-        row = {"stage": stage, "n_runs": len(part)}
-        for col in METRICS:
+        row = {"stage": stage}
+        for col in metrics:
             # n per metric: a non-numeric value removes one run from this metric only
             row[f"{col}_n"] = int(part[col].notna().sum())
             row[f"{col}_mean"] = part[col].mean()
@@ -122,6 +131,63 @@ def plot_stage_metric(df, summary, col, label, path):
     fig.tight_layout()
     fig.savefig(path, dpi=200)
     plt.close(fig)
+
+
+def load_flood(path):
+    """flood.csv rows with the key=value pairs from notes as their own columns."""
+    if not path.exists():
+        return None
+    df = pd.read_csv(path, dtype={"notes": str})
+    notes = df["notes"].fillna("").map(
+        lambda n: dict(kv.split("=", 1) for kv in n.split(";") if "=" in kv))
+    df = df.join(pd.DataFrame(list(notes), index=df.index))
+    df["flood_rate"] = pd.to_numeric(df.get("flood_rate"), errors="coerce")
+    for col in ("scenario", "fw"):
+        if col not in df:
+            df[col] = np.nan
+    return df
+
+
+def plot_flood_panels(x_labels, df, title, xlabel, path):
+    """Two panels side by side (latency, CPU): different units never share an axis."""
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+    x = np.arange(len(df))
+    for ax, (col, label) in zip(axes, METRICS.items()):
+        bars = ax.bar(x, df[col], width=0.45, color=SERIES[0])
+        ax.bar_label(bars, fmt="%.2f", fontsize=8, color=TEXT, padding=2)
+        ax.set_xticks(x, x_labels)
+        ax.set_xlabel(xlabel, color=TEXT)
+        ax.set_ylabel(label, color=TEXT)
+        ax.set_ylim(0, df[col].max() * 1.2)
+        style_axes(ax)
+    fig.suptitle(title + " (one run per bar)", color=TEXT, fontsize=11)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
+def flood_figures(df, figs):
+    """Rate sweep on baseline, and the compromised-device scenario. Returns md lines."""
+    md = []
+    sweep = df[df["scenario"].isna() & df["flood_rate"].notna()].sort_values("flood_rate")
+    if len(sweep):
+        labels = [f"{int(r)}" for r in sweep["flood_rate"]]
+        plot_flood_panels(labels, sweep, "Probe latency and broker CPU under flood, stage "
+                          + "/".join(sweep["stage"].unique()), "Flood rate (msg/s)",
+                          figs / "flood_rate_sweep.png")
+    comp = df[df["scenario"] == "compromised_device"]
+    if len(comp):
+        # Label only from the data: stage, run and firewall rule if notes give it
+        labels = [f"{r.stage} run {r.run}" + (f"\nfw={r.fw}" if isinstance(r.fw, str) else "")
+                  for r in comp.itertuples()]
+        plot_flood_panels(labels, comp, "Flood from a compromised device at "
+                          + "/".join(f"{int(v)}" for v in comp["flood_rate"].unique()) + " msg/s",
+                          "Stage / run", figs / "flood_compromised_device.png")
+    cols = ["stage", "run", "flood_rate", "scenario", "fw", "latency_ms", "cpu_percent"]
+    md += ["## Flood tests (from flood.csv, one run per row)", "",
+           "Conditions: results/setup.md. Rows without scenario: rate sweep.", "",
+           to_md(df[cols], 2), ""]
+    return md
 
 
 def load_ml(path):
@@ -193,33 +259,56 @@ def to_md(df, digits):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", type=Path, default=ROOT / "results/results.csv")
+    ap.add_argument("--connect", type=Path, default=ROOT / "results/connect.csv")
+    ap.add_argument("--flood", type=Path, default=ROOT / "results/flood.csv")
     ap.add_argument("--metrics", type=Path, default=ROOT / "results/metrics.json")
     ap.add_argument("--out", type=Path, default=ROOT / "results")
     args = ap.parse_args()
     figs = args.out / "figures"
     figs.mkdir(parents=True, exist_ok=True)
 
-    df, problems = load_results(args.results)
-    summary = summarise(df)
+    df, problems = load_results(args.results, METRICS)
+    cdf, cproblems = load_results(args.connect, CONNECT_METRICS)
+    problems += cproblems
+    summary = summarise(df, METRICS)
+    csummary = summarise(cdf, CONNECT_METRICS)
 
     # Say exactly what is still missing, so it can be sent to A
-    for _, r in summary.iterrows():
-        for col in METRICS:
-            n = r[f"{col}_n"]
-            if n == 0:
-                problems.append(f"stage '{r['stage']}': no {col} values")
-            elif n < MIN_RUNS:
-                problems.append(f"stage '{r['stage']}': {n} {col} value(s), need >= {MIN_RUNS}")
+    for table, metrics in ((summary, METRICS), (csummary, CONNECT_METRICS)):
+        for _, r in table.iterrows():
+            for col in metrics:
+                n = r[f"{col}_n"]
+                if n == 0:
+                    problems.append(f"stage '{r['stage']}': no {col} values")
+                elif n < MIN_RUNS:
+                    problems.append(f"stage '{r['stage']}': {n} {col} value(s), need >= {MIN_RUNS}")
 
-    md = ["# Summary", "", f"Source: `{args.results.name}`. Mean ± sample SD (ddof=1).", ""]
-    if summary["n_runs"].sum() > 0:
+    md = ["# Summary", "",
+          f"Sources: `{args.results.name}`, `{args.connect.name}`. Mean ± sample SD (ddof=1) over runs.", ""]
+    has_main = summary["latency_ms_n"].sum() > 0
+    has_connect = csummary["connect_ms_n"].sum() > 0
+    if has_main:
         for col, label in METRICS.items():
             plot_stage_metric(df, summary, col, label, figs / f"stage_{col}.png")
-        summary.to_csv(args.out / "summary.csv", index=False)
-        md += ["## Broker measurements by stage", "",
-               to_md(summary, 3), ""]
+        md += ["## Message latency and broker CPU by stage", "", to_md(summary, 3), ""]
+    if has_connect:
+        for col in CONNECT_PLOTTED:
+            plot_stage_metric(cdf, csummary, col, CONNECT_METRICS[col], figs / f"stage_{col}.png")
+        md += ["## Connect time by stage", "",
+               "connect_ms: connect() call to CONNACK; sock_ms: until socket ready "
+               "(TCP + TLS handshake), part of connect_ms. See results/setup.md.", "",
+               to_md(csummary, 3), ""]
+    if has_main or has_connect:
+        # One row per stage, all measurements side by side
+        summary.merge(csummary, on="stage").to_csv(args.out / "summary.csv", index=False)
     else:
         problems.append("no real measurement rows: stage figures and summary.csv not written")
+
+    flood = load_flood(args.flood)
+    if flood is None:
+        problems.append(f"{args.flood} not found: flood figures skipped")
+    else:
+        md += flood_figures(flood, figs)
 
     report = load_ml(args.metrics)
     if report is None:
