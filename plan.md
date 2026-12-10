@@ -6,10 +6,10 @@
 ## Шаг 0. Формат обмена с A
 - [x] Создать структуру папок (ml/, results/, evidence/, docs/, plan.md, AI_USE.md, README.md)
 - [x] Шаблон results/results.csv: stage, run, latency_ms, cpu_percent, notes (примеры помечены EXAMPLE_REMOVE)
-- [~] A заполняет results.csv: baseline и auth заменены 2026-12-06 (прогрев 10 исключён, пересчитано из raw); прогрев в данных = 1 сообщение; ждём acl, tls, mtls, limits
+- [x] A заполнила results.csv: все 6 этапов × 3 прогона (2026-12-07), сверено с raw
 - [x] Решено (2026-12-06): этапы кумулятивные; прогрев = первые 10 сообщений не входят в latency_ms на всех этапах
-- [ ] A проверяет прогрев на tls (первые 20 значений raw); если длиннее 10, меняем для всех этапов
-- [ ] A: results/connect.csv (stage,run,connect_ms,notes) для всех этапов
+- [ ] A подтверждает прогрев на tls/mtls и пишет вывод в setup.md (в raw первые 2–3 значения ниже остальных, а не выше)
+- [x] A: results/connect.csv (stage,run,connect_ms,notes) для всех этапов (2026-12-07)
 - [x] A: код лаборатории в lab/ (секреты в .gitignore, шаблоны *.example)
 - [x] График flood: results/figures/flood_rate_sweep.png, flood_compromised_device.png (2026-12-07)
 - [x] B: connect.csv в plots.py, график stage_connect_ms.png; все 6 этапов в summary.csv/md (2026-12-07)
@@ -27,7 +27,7 @@
 - [x] Разбор вывода explore.py. Решения: _reduced; две оценки (official + unseen); mqtt.msg удалён
 
 ## Шаг 3. Модель (ml/train.py)
-- [x] Очистка: hex-флаги -> int, protoname -> 0/1, удалены 12 константных колонок (по train) и mqtt.msg
+- [x] Очистка: hex-флаги -> int, protoname -> 0/1, удалены 13 константных колонок (по train, список в metrics.json → data.dropped_constant) и mqtt.msg
 - [x] Split: готовый train70_reduced / test30_reduced из датасета
 - [x] Проверка утечки: встроена в train.py, результат в metrics.json -> data.leakage
 - [x] Baseline: логистическая регрессия (StandardScaler + LR)
@@ -36,7 +36,7 @@
 - [x] Бинарная постановка (норма/атака)
 - [x] Многоклассовая постановка
 - [x] Метрики: accuracy, precision, recall, F1 (macro и по классам), FPR, confusion matrix, время обучения/инференса
-- [x] Сохранение: results/metrics.json, results/confusion_*.png (12 шт.), models/*.joblib (в .gitignore)
+- [x] Сохранение: results/metrics.json, results/confusion_*.png (18 шт.: 2 постановки × 3 модели × 3 test-набора), models/*.joblib (в .gitignore)
 - [x] Третья оценка unambiguous добавлена в train.py (35.29% строк test неоднозначные)
 - [x] results/train_log.txt оставлен как evidence
 
@@ -45,7 +45,8 @@
 - [x] Alotaibi et al. 2024, Sensors 24(5), 1638: открытый текст на PMC
 - [x] Negesse et al. 2026, Discover Applied Sciences 8, 551: открытый текст (Springer, boa.unimib.it)
 - [x] 3 кандидата 2022+ (+1 запасной), помечены "не проверено мной"
-- [ ] Я читаю статьи и заполняю таблицу сам
+- [x] PDF обеих статей в archive/papers/ (не в git); ИИ сделал пересказы со ссылками на страницы: docs/reading_*.md (2026-12-10)
+- [ ] Я читаю статьи (сверяя с пересказом) и заполняю таблицу сам
 
 ## Шаг 5. Графики (ml/plots.py)
 - [x] Чтение results/results.csv и results/metrics.json, игнор строк EXAMPLE_REMOVE, неизвестных этапов и нечисловых значений
@@ -72,14 +73,14 @@
 Чек-лист сдачи. Отмечаем вдвоём. (A) / (B) — кто отвечает, (A+B) — вместе.
 
 ### 8.1 До начала финала
-- [ ] (A+B) Выбрать TeamName (идёт во все имена файлов)
+- [~] (A+B) TeamName: B предложил `MQTT` (2026-12-10) → CAD_MiniProject_P13_MQTT_Report.pdf и т.д.; ждёт согласия A
 - [ ] (A+B) Ответы преподавателя: приложения в лимите 8–12 стр.? длительность презентации? формат вёрстки? лимит размера Code.zip / Demo.mp4?
 - [ ] (A+B) Дедлайн и кто именно загружает файлы
 
 ### 8.2 Сведение результатов (заморозка данных)
 - [ ] (A) Больше никаких новых прогонов; results.csv, connect.csv, flood.csv финальные
-- [ ] (B) Чистый прогон из свежего клона: `git clone …`, venv, датасет в archive/, `ml/train.py`, `ml/plots.py`
-- [ ] (B) Числа в metrics.json и summary.csv совпадают с закоммиченными (иначе выяснить почему)
+- [x] (B) Чистый прогон из свежего клона: `git clone …`, venv, датасет в archive/, `ml/train.py`, `ml/plots.py` (2026-12-10, коммит ffd2e6a; повторить после заморозки данных)
+- [x] (B) Числа в metrics.json и summary.csv совпадают с закоммиченными: все метрики качества совпали, отличается только время обучения/инференса (2026-12-10)
 - [ ] (A+B) Каждое число в отчёте и на слайдах найдено в results/* (пройтись по тексту, отметить источник)
 - [ ] (A+B) Каждый рисунок в отчёте = файл из results/figures/ или evidence/, у каждого есть номер, подпись и ссылка в тексте
 - [ ] (A+B) git tag финальной версии: `git tag -a submission -m "submitted version" && git push --tags`
@@ -103,9 +104,9 @@
 ### 8.5 Code.zip: CAD_MiniProject_P13_<TeamName>_Code.zip
 - [ ] Собрать из git по тегу, чтобы туда попало только закоммиченное:
       `git archive --format=zip -o CAD_MiniProject_P13_<TeamName>_Code.zip submission`
-- [ ] Проверить, что секретов нет: `unzip -l …Code.zip | grep -iE "\.key|\.pem|passwd$|\.env$|secrets/[^.]*$"` → пусто (только *.example)
+- [~] Пробная сборка по HEAD (2026-12-10): 28 МБ, секретов нет (только *.example и make_passwd.sh); повторить по тегу. Проверить, что секретов нет: `unzip -l …Code.zip | grep -iE "\.key|\.pem|passwd$|\.env$|secrets/[^.]*$"` → пусто (только *.example)
 - [ ] Нет датасета (archive/), models/, .venv/; размер в лимите
-- [ ] README: как поднять лабораторию (lab/README.md), как скачать MQTTset, как запустить ml/
+- [~] README: как поднять лабораторию (lab/README.md), как скачать MQTTset, как запустить ml/ (B дописал датасет и libomp 2026-12-10; добавить точную ссылку Kaggle)
 - [ ] (A) проверяет, что lab/ поднимается по README на чистой машине/VM; (B) то же для ml/
 
 ### 8.6 Demo.mp4: CAD_MiniProject_P13_<TeamName>_Demo.mp4

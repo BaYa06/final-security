@@ -23,6 +23,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r ml/requirements.txt
 ```
+On macOS xgboost also needs OpenMP: `brew install libomp`.
+
+Dataset (not in git, ~8.9 GB): download MQTTset from Kaggle
+(https://www.kaggle.com/datasets/cnrieiit/mqttset) and unpack it into `archive/`,
+so that these files exist:
+- `archive/Data/FINAL_CSV/train70_reduced.csv`
+- `archive/Data/FINAL_CSV/test30_reduced.csv`
 
 ## Run
 ```bash

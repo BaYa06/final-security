@@ -5,13 +5,10 @@
 
 ## Таблица
 
-| # | Статья | Год | Данные | Метод | Метрики | Слабые места | Мои заметки |
+| # | Article | Year | Data | Method | Results | Weak Points | My Notes |
 |---|---|---|---|---|---|---|---|
-| 1 | Alotaibi et al., "Secure Enhancement for MQTT Protocol Using Distributed Machine Learning Framework", Sensors 24(5), 1638. DOI: 10.3390/s24051638 | 2024 | | | | | |
-| 2 | Negesse, Gemeda, Gianini, "DDoS attack detection and classification for the MQTT-IoT protocol using LSTM models", Discover Applied Sciences 8, 551. DOI: 10.1007/s42452-026-08563-8 | 2026 | | | | | |
-| 3 | | | | | | | |
-| 4 | | | | | | | |
-| 5 | | | | | | | |
+| 1 | Alotaibi et al., *Secure Enhancement for MQTT Protocol Using Distributed Machine Learning Framework*, Sensors 24(5), 1638. DOI: 10.3390/s24051638 | 2024 | MQTTset. It includes normal traffic and five types of attacks. | A distributed ML framework on H2O. The authors compared several H2O models (random forest, GBM, XGBoost, deep learning). XGBoost gave the best results. | The mean per-class error of XGBoost on the validation set was **25.3%** (Table 3). | The paper gives conflicting numbers for how much data was used. | I would like to see how well the model detects each type of attack. |
+| 2 | Negesse et al., *DDoS attack detection and classification for the MQTT-IoT protocol using LSTM models*, Discover Applied Sciences 8, 551. DOI: 10.1007/s42452-026-08563-8 | 2026 | Part of MQTTset. It includes normal traffic and one type of attack, Flooding DoS. | The authors compared three models. LSTM gave the best result on the test set. | The LSTM model correctly classified **99.52%** of the test examples (Table 5). | The authors tested only one type of attack on one dataset. | I would test the model on other types of attacks to see if it still works well. |
 
 ## Где читать обязательные статьи (открытый доступ)
 

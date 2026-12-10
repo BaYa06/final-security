@@ -29,7 +29,7 @@
   - B: metrics.json, confusion_*.png, figures/, summary.csv, summary.md, train_log.txt
     (генерируются ml/train.py и ml/plots.py; перегенерирует и коммитит B)
 - `evidence/` (A) скриншоты, логи, pcap из лаборатории
-- `docs/` report_skeleton.md, slides_outline.md, related_work_table.md
+- `docs/` report_skeleton.md, slides_outline.md, related_work_table.md, report_B_sections.md (черновики B), report_A_sections.md (черновики A)
 - `plan.md` план и статус, `AI_USE.md` журнал использования ИИ
 - Не в git: `archive/` (датасет MQTTset, 8.9 ГБ, скачивается с Kaggle), `models/`, `.venv/`
 
