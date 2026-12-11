@@ -6,3 +6,5 @@ xgboost==3.4.1
 matplotlib==3.11.2
 seaborn==0.13.2
 joblib==1.6.0
+# report build (docs/build_pdf.py)
+markdown==3.11.4

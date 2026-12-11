@@ -13,3 +13,6 @@ lab/broker/certs/
 lab/.env
 results/*.bak
 lab/broker/config/acl.installed
+
+# built PDFs for upload (docs/build_pdf.py)
+submission/

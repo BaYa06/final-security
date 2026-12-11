@@ -37,3 +37,11 @@ so that these files exist:
 .venv/bin/python ml/train.py    # models -> results/metrics.json, results/confusion_*.png, models/
 .venv/bin/python ml/plots.py    # figures -> results/figures/, results/summary.csv, results/summary.md
 ```
+
+## Report and slides PDF
+Text: `docs/report.md`, slides: `docs/slides.html`. Needs Google Chrome (macOS path in `docs/build_pdf.py`)
+and the `markdown` package (in `ml/requirements.txt`).
+```bash
+.venv/bin/python docs/build_pdf.py            # -> submission/CAD_MiniProject_P13_MQTT_{Report,Slides}.pdf
+.venv/bin/python docs/build_pdf.py --final    # refuses while TODO/DRAFT is left in the text
+```

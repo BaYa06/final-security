@@ -5,8 +5,8 @@
 Как устроен файл:
 - **Факты (из файлов)**: числа и факты, собранные ИИ из results/* и ml/*, у каждого указан источник.
   Это материал для текста, а не текст. Перед использованием сверить с источником.
-- **Текст**: пишет B сам. ИИ здесь только правит язык по просьбе (и это пишется в AI_USE.md).
-- В разделах 8 и 9 ИИ не пишет ни текст, ни выводы (правило курса).
+- **Текст**: черновики и итоговый текст — в docs/report.md; каждое участие ИИ пишется в AI_USE.md.
+- правила работы с ИИ — только CLAUDE.md.
 
 ---
 
@@ -14,7 +14,7 @@
 Что должно быть: см. docs/report_skeleton.md, раздел 3.
 - [ ] Решить 2–3 вопроса исследования (RQ): их же закрывает раздел 10.
 
-**Текст:** TODO (B)
+**Текст:** черновик ИИ в docs/report.md → 1 Introduction (RQ1–RQ3 — предложение, решаешь ты).
 
 ---
 
@@ -24,7 +24,7 @@
 - [ ] Прочитал статьи, сверяя с docs/reading_alotaibi2024.md и docs/reading_negesse2026.md
 - [ ] Прочитаны и таблица заполнена мной
 
-**Текст:** TODO (B), только по прочитанным статьям.
+**Текст:** черновик ИИ в docs/report.md → 2 Related work (только 3 прочитанных источника).
 
 ---
 
@@ -68,7 +68,7 @@ legitimate 98.43, malformed 72.48, slowite 76.89 (metrics.json → data.leakage.
 Воспроизводимость: 2026-12-10 ИИ запустил train.py и plots.py в чистом клоне (новый venv, тот же датасет).
 Все метрики качества совпали с закоммиченными; отличаются только train/inference time (зависят от загрузки машины).
 
-**Текст:** TODO (B). Описание метода, без результатов и выводов.
+**Текст:** черновик ИИ перенесён в docs/report.md → 5.7 (единственная копия; правь там).
 
 ---
 
@@ -109,6 +109,7 @@ F1 по классам, многоклассовая постановка (metri
 ---
 
 ## 11 References (IEEE)
+Нумерация в docs/report.md: [1] Vaccari, [2] Alotaibi, [3] Negesse (по порядку первой ссылки).
 Только прочитанные нами источники. Данные статей сверить с самой статьёй (первая страница / сайт журнала).
 
 - [ ] (прочитано мной?) N. S. Alotaibi, H. I. Sayed Ahmed, S. O. M. Kamel, and G. F. ElKabbany, "Secure enhancement
@@ -117,8 +118,9 @@ F1 по классам, многоклассовая постановка (metri
 - [ ] (прочитано мной?) D. B. Negesse, K. A. Gemeda, and G. Gianini, "DDoS attack detection and classification for the
       MQTT-IoT protocol using LSTM models," *Discover Applied Sciences*, vol. 8, Art. no. 551, 2026,
       doi: 10.1007/s42452-026-08563-8. (данные со стр. 1 PDF; пересказ: docs/reading_negesse2026.md)
-- [ ] Vaccari et al., 2020 (MQTTset): TODO авторы и название с сайта журнала.
-      Sensors, vol. 20, no. 22, Art. no. 6578, 2020, doi: 10.3390/s20226578.
+- [ ] (прочитано мной?) I. Vaccari, G. Chiola, M. Aiello, M. Mongelli, and E. Cambiaso, "MQTTset, a new dataset for
+      machine learning techniques on MQTT," *Sensors*, vol. 20, no. 22, Art. no. 6578, 2020, doi: 10.3390/s20226578.
+      (данные со стр. 1 PDF; пересказ: docs/reading_vaccari2020.md)
 - [ ] Документация Eclipse Mosquitto (если цитируем конфиги): согласовать с A.
 
 Формат IEEE: [n] A. Author, B. Author, and C. Author, "Title," *Journal*, vol. X, no. Y, Art. no. Z, Year, doi: ....

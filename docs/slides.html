@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+Slides (B). PDF: .venv/bin/python docs/build_pdf.py slides
+Plan: docs/slides_outline.md. Numbers only from results/summary.md, results/metrics.json, evidence/README.md.
+Yellow boxes = TODO: claim titles and slides 9-10 are not written yet. AI rules: CLAUDE.md only.
+Remove every .todo box before submission (build_pdf.py --final checks for "TODO").
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>P13 MQTT-Lock</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Helvetica, Arial, sans-serif; color: #191919; }
+section { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in; page-break-after: always;
+          position: relative; overflow: hidden; }
+h1 { font-size: 30pt; margin: 0 0 0.25in; }
+h2 { font-size: 24pt; margin: 0 0 0.25in; border-bottom: 3px solid #257de0; padding-bottom: 6px; }
+p, li { font-size: 16pt; line-height: 1.35; }
+.small { font-size: 12pt; color: #555; }
+.foot { position: absolute; bottom: 0.25in; left: 0.7in; right: 0.7in; font-size: 10pt; color: #666; }
+.num { position: absolute; bottom: 0.25in; right: 0.4in; font-size: 10pt; color: #999; }
+.todo { background: #fff6dd; border-left: 6px solid #e0a000; padding: 6px 12px; font-size: 12pt; margin: 6px 0; }
+.row { display: flex; gap: 0.35in; align-items: flex-start; }
+.row > * { flex: 1; }
+img { max-width: 100%; max-height: 4.6in; display: block; margin: 0 auto; }
+table { border-collapse: collapse; font-size: 13pt; width: 100%; }
+th, td { border: 1px solid #bbb; padding: 4px 8px; text-align: left; vertical-align: top; }
+th { background: #eef4fc; }
+.title { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.box { border: 2px solid #257de0; border-radius: 8px; padding: 10px 14px; text-align: center; font-size: 14pt; }
+.ladder span { display: inline-block; padding: 8px 14px; margin: 3px; border-radius: 6px; background: #257de0;
+               color: #fff; font-size: 15pt; }
+</style>
+</head>
+<body>
+
+<!-- 1 Title -->
+<section><div class="title">
+  <h1>MQTT-Lock: securing an IoT broker</h1>
+  <p>Mini-project P13 · Cyber Attacks and Defences</p>
+  <div class="todo">TODO (A+B): TeamName, names of A and B, date of presentation</div>
+  <p class="small">github.com/BaYa06/final-security</p>
+</div><div class="num">1</div></section>
+
+<!-- 2 Problem -->
+<section>
+  <h2>Problem: one open broker exposes every device</h2>
+  <ul>
+    <li>In MQTT every message passes through the broker</li>
+    <li>Open configuration (anonymous, plain text): any client reads all topics and can command actuators</li>
+    <li>The public dataset MQTTset was recorded on such a broker: no authentication, no TLS [1]</li>
+    <li>Two defences: harden the broker, and detect attacks with ML [2], [3]</li>
+  </ul>
+  <p><b>Goal:</b> harden Mosquitto step by step, measure what each step stops and costs, and test an ML detector on MQTTset.</p>
+  <div class="foot">[1] Vaccari et al., Sensors 2020 · [2] Alotaibi et al., Sensors 2024 · [3] Negesse et al., Discover Appl. Sci. 2026</div>
+  <div class="num">2</div>
+</section>
+
+<!-- 3 Lab (A) -->
+<section>
+  <h2>Lab: Mosquitto 2.1.4 in Docker, attacker on a separate VM</h2>
+  <div class="row" style="align-items:center">
+    <div class="box">Kali VM (attacker)<br><span class="small">192.168.128.20</span></div>
+    <div style="text-align:center;font-size:22pt">→ Host-Only →</div>
+    <div class="box">Ubuntu VM, Docker<br><b>Mosquitto broker</b><br><span class="small">192.168.128.10 : 1883 / 8883</span></div>
+    <div style="text-align:center;font-size:22pt">⇄</div>
+    <div class="box">Sensors container<br><span class="small">5 sensors (1 msg/s) + valve-01 actuator</span></div>
+  </div>
+  <ul style="margin-top:0.4in">
+    <li>Six cumulative configurations: one config file per stage, switched with <code>STAGE=</code></li>
+    <li>Measurement: probe 10 msg/s, 60 s per run, 3 runs per stage, broker CPU via psutil</li>
+  </ul>
+  <div class="todo">TODO (A): check the diagram; or replace it with the lab figure from the report</div>
+  <div class="foot">Sources: lab/docker-compose.yml, results/setup.md, results/versions.md</div>
+  <div class="num">3</div>
+</section>
+
+<!-- 4 Attacks (A) -->
+<section>
+  <h2>Baseline: an outsider reads everything and opens the valve</h2>
+  <div class="row">
+    <div><img src="../evidence/2026-12-06_baseline_kali_anon_sub_valve_open.png"></div>
+    <div><img src="../evidence/2026-12-06_baseline_valve_open_log.png"></div>
+  </div>
+  <div class="todo">TODO (A): list of reproduced attacks (anonymous read, $SYS, command injection, brute force, flood, oversize packet) — check and choose the screenshots</div>
+  <div class="foot">evidence/2026-12-06_baseline_kali_anon_sub_valve_open.png, evidence/2026-12-06_baseline_valve_open_log.png</div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5 Countermeasures (A) -->
+<section>
+  <h2>Countermeasures: six cumulative stages</h2>
+  <p class="ladder"><span>baseline</span> → <span>auth</span> → <span>acl</span> → <span>tls</span> → <span>mtls</span> → <span>limits</span></p>
+  <table>
+    <tr><th>Stage</th><th>What is added (lab/broker/config/)</th></tr>
+    <tr><td>auth</td><td><code>allow_anonymous false</code>, password file (hashed)</td></tr>
+    <tr><td>acl</td><td>least-privilege topic ACL: each device writes only its own topic; only <code>controller</code> may command the valve</td></tr>
+    <tr><td>tls</td><td>only port 8883, TLS with our own lab CA; plain 1883 closed</td></tr>
+    <tr><td>mtls</td><td><code>require_certificate true</code>, identity = certificate CN</td></tr>
+    <tr><td>limits</td><td><code>max_connections 20</code>, <code>max_packet_size 1024</code>, queue limits; iptables 32 kB/s per source</td></tr>
+  </table>
+  <div class="foot">Sources: lab/broker/config/*.conf, lab/broker/config/acl, lab/scripts/limits_firewall.sh</div>
+  <div class="num">5</div>
+</section>
+
+<!-- 6 Results: attacks (A) -->
+<section>
+  <h2 class="todo" style="font-size:20pt">TODO (A): claim title for attack results</h2>
+  <table style="font-size:12pt">
+    <tr><th>Stage</th><th>Observed in the lab</th></tr>
+    <tr><td>baseline</td><td>anonymous read of all topics and $SYS; OPEN command executed by the valve</td></tr>
+    <tr><td>auth</td><td>anonymous refused; weak operator password guessed in 26 attempts; passwords visible in the capture</td></tr>
+    <tr><td>acl</td><td>$SYS denied; spoofed reading dropped; operator's CLOSE dropped; brute force still possible</td></tr>
+    <tr><td>tls</td><td>capture has no MQTT layer, password found 0 times; stolen password still reads</td></tr>
+    <tr><td>mtls</td><td>stolen password without certificate refused; forged certificate refused; stolen sensor certificate: 72 727 of 90 007 flood messages delivered in 40 s</td></tr>
+    <tr><td>limits</td><td>32 kB/s rule: 8 295 flood messages delivered; 2000-byte packet → client disconnected; 11 of 25 extra connections refused</td></tr>
+  </table>
+  <div class="todo">TODO (A): check each cell against the evidence files; turn into ✓/✗ if you prefer</div>
+  <div class="foot">Source: evidence/README.md and the files it lists</div>
+  <div class="num">6</div>
+</section>
+
+<!-- 7 Results: cost -->
+<section>
+  <h2 class="todo" style="font-size:20pt">TODO (A/B): claim title for the cost results</h2>
+  <div class="row">
+    <div><img src="../results/figures/stage_latency_ms.png"></div>
+    <div><img src="../results/figures/stage_connect_ms.png"></div>
+  </div>
+  <table style="font-size:12pt;margin-top:8px">
+    <tr><th></th><th>baseline</th><th>auth</th><th>acl</th><th>tls</th><th>mtls</th><th>limits</th></tr>
+    <tr><td>latency, ms</td><td>1.483</td><td>1.357</td><td>1.557</td><td>1.827</td><td>1.857</td><td>1.817</td></tr>
+    <tr><td>broker CPU, %</td><td>0.370</td><td>0.340</td><td>0.397</td><td>0.530</td><td>0.507</td><td>0.523</td></tr>
+    <tr><td>connect, ms</td><td>1.484</td><td>16.091</td><td>16.446</td><td>53.377</td><td>56.442</td><td>54.367</td></tr>
+  </table>
+  <div class="foot">Mean of n = 3 runs per stage; SD in results/summary.md. Source: results/summary.md</div>
+  <div class="num">7</div>
+</section>
+
+<!-- 8 ML -->
+<section>
+  <h2 class="todo" style="font-size:20pt">TODO (B): claim title for the ML results</h2>
+  <div class="row">
+    <div style="flex:1.2"><img src="../results/figures/ml_f1_macro.png"></div>
+    <div style="flex:0.8"><img src="../results/confusion_multiclass_xgboost_official.png" style="max-height:3.6in"></div>
+  </div>
+  <p style="font-size:13pt">MQTTset, official train70/test30 <i>_reduced</i> split, 19 features, LR / RF / XGBoost.
+    69.59 % of test rows also occur in train → three test sets: official, unseen, unambiguous.
+    Multiclass XGBoost F1-macro: official 0.7831 · unseen 0.9172 · unambiguous 0.9595.</p>
+  <div class="foot">Source: results/metrics.json, results/summary.md</div>
+  <div class="num">8</div>
+</section>
+
+<!-- 9 Lessons & limits -->
+<section>
+  <h2>Lessons and limitations</h2>
+  <div class="todo">TODO (A+B): 2–3 lessons and 2–3 limitations — write after section 7 (Discussion) of the report</div>
+  <div class="num">9</div>
+</section>
+
+<!-- 10 Conclusion -->
+<section>
+  <h2>Conclusion</h2>
+  <div class="todo">TODO (A+B): answers to RQ1–RQ3 and future work — after section 8 of the report</div>
+  <p class="small">Code and data: github.com/BaYa06/final-security · Demo: CAD_MiniProject_P13_&lt;TeamName&gt;_Demo.mp4</p>
+  <div class="num">10</div>
+</section>
+
+</body>
+</html>
