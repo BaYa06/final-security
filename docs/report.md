@@ -248,11 +248,83 @@ extracting packet features, which we did not measure, would have to be added.
 
 ## 7 Discussion
 
-> **TODO (A+B):** вопросы-подсказки: docs/report_skeleton.md → 9.
+> **[DRAFT AI 2026-12-11 — написано ИИ по просьбе B; опирается на 6.3, 6.4 и evidence/; A и B проверяют, особенно выводы по атакам до готовности 6.2]**
+
+**Which protections pay off.** Authentication and the ACL remove the most direct attacks seen on the baseline,
+anonymous reading of all topics, reading `$SYS`, spoofed sensor values and commands from accounts that should not
+send them, at no cost to message latency or broker CPU that our measurements can resolve (Section 6.3). Their price
+is paid once per connection: about 15 ms, most of it the deliberately slow password hash. TLS is the only stage
+that protects the content of the traffic: in the auth capture the passwords are visible in clear text, in the tls
+capture there is no MQTT layer at all. It costs about 0.35 ms per message and raises the connect time to about
+53 ms. Mutual TLS adds only about 3 ms to the connect time and closes the gap that TLS leaves open, since with TLS
+alone a stolen password still lets an attacker read the sensor topics, while with mTLS the same password without a
+client certificate is refused. For our lab, the combination of authentication, ACL and mTLS therefore gives the
+largest reduction of successful attacks per unit of cost.
+
+**What the stages do not stop.** Two attacks remain partly open. First, the broker does not slow down failed
+logins (each rejection arrives about 10–17 ms after CONNECT, `evidence/2026-12-06_auth_connect_timing.txt`), so the weak operator password was
+still guessed in 26 attempts (14.6 s) at the acl stage. The ACL limits what the attacker can do with that account,
+but does not prevent the guessing; only from the mtls stage is a password alone no longer enough. Second,
+authentication of devices does not protect against a device that is itself compromised: with the stolen certificate
+of one sensor, a flood on that sensor's own, permitted topic was delivered at mtls. Mosquitto has no per-client
+message-rate limit, so the limits stage relies on the network layer, and the first rule we tried (packets per
+second) was ineffective because many MQTT messages travel in one TCP packet; only a byte-rate limit reduced the
+flood. A rate limit has to be expressed in the unit that the attack actually consumes.
+
+**Implications for real deployments.** We measured the cost on the broker, not on devices. The broker-side cost of
+the full stack is small at our load, but the connect-time results suggest that constrained devices should keep
+their connections open rather than reconnect for each message, because each new connection repeats the TLS
+handshake and, on password stages, the password check. Our lab ran all virtual machines on one laptop and the
+latency probe ran on the broker host, so network delays of a real installation are not included; the absolute
+values should be read as the overhead of the broker and the protocol, not as end-to-end latency in the field.
+
+**ML results compared with related work.** Our scores are lower than those reported on MQTTset in the literature:
+0.9234 multiclass accuracy for XGBoost on the official test set, against 0.9943 for random forest in [1] and
+99.52% for an LSTM in [3]. The numbers are not directly comparable. [1] uses its own random split of the full
+traffic, [3] solves a two-class problem with a single attack type, and [2] reports validation error rather than
+test accuracy. In addition, our analysis shows that the official split is dominated by rows that also occur in the
+training file (69.59%) and that 35.29% of the test rows have feature vectors with conflicting labels, which account
+for 94% of the errors of our best multiclass model. Scores on this dataset therefore depend strongly on how the
+split treats duplicate rows; a check for such rows is not reported in [2] or [3]. [1] balanced its classes by
+copying attack records, which we expect to produce many identical rows, but whether this caused the overlap in the
+official files cannot be established from the paper.
+
+**Threats to validity.**
+- *Lab:* Docker on one host, virtual machines on one laptop; no real network, one broker implementation (Mosquitto 2.1.4).
+- *Number of runs:* three runs per stage and one run per flood rate; small latency differences (e.g. baseline vs. auth) cannot be resolved.
+- *ML features:* the models use packet-level TCP and MQTT fields. From the tls stage onward these MQTT fields are encrypted, so a detector of this kind cannot run on the traffic of a hardened broker unless it is placed at the broker, after decryption.
+- *Dataset:* MQTTset was recorded in 2020 on a different testbed with authentication disabled; its attacks are not the ones we reproduced, and the ML layer was not tested on our lab traffic.
+- *Data quality:* duplicate and ambiguous rows limit what the official split can show about generalisation; the unseen subset is dominated by DoS and contains only 780 legitimate rows.
+
+**What we would do differently.** Record packet captures of the lab attacks before enabling TLS, so that the
+detector could be tested on our own traffic; use flow- or session-level features rather than single packets; and
+run more repetitions per stage to resolve the small differences between the non-TLS stages.
 
 ## 8 Conclusion and future work
 
-> **TODO (A+B):** короткие ответы на RQ1–RQ3 из раздела 1 (без новых данных) и future work.
+> **[DRAFT AI 2026-12-11 — написано ИИ по просьбе B; A и B проверяют]**
+
+We reproduced attacks on an Eclipse Mosquitto broker and hardened it in five cumulative stages.
+
+**RQ1.** Authentication and the ACL stop anonymous access, reading of `$SYS`, spoofed sensor data and unauthorised
+commands; TLS stops eavesdropping on passwords and data; mutual TLS stops access with a stolen password; and the
+limits stage, with a per-source byte-rate limit, reduces a flood from a compromised device about ninefold and
+rejects oversized packets and excess connections. Password guessing remains possible until mTLS replaces passwords
+with certificates, and a compromised device can still publish on its own topics.
+
+**RQ2.** Authentication and the ACL have no measurable effect on message latency or broker CPU; the TLS stages add
+about 0.35 ms per message and about 0.15 percentage points of broker CPU. The main cost is in connection set-up:
+about 16 ms with passwords and about 53–56 ms with TLS and mTLS, compared with 1.5 ms on the baseline.
+
+**RQ3.** Tree ensembles detect attacks well on the official MQTTset split (binary accuracy 0.9538, multiclass
+F1-macro up to 0.7831), with flood, malformed and SlowITe as the weakest classes. However, 69.59% of the official
+test rows also occur in training and 35.29% carry conflicting labels; almost all errors fall on these rows, so the
+official scores say little about detection of new traffic.
+
+**Future work.** Test the detector on captures of our own lab traffic; use flow- or session-level features that
+remain available when the payload is encrypted, or place the detector at the broker after decryption; add login
+rate limiting against password guessing; and repeat the measurements with more runs, on separate hosts and with
+other brokers.
 
 ## References
 
@@ -290,7 +362,7 @@ We used Claude Code (Anthropic) as an assistant. Every use is logged with a date
 All numbers come from our own runs in `results/`; the AI did not produce any result.
 > **TODO (B):** текст ниже составлен ИИ по AI_USE.md — сверить и решить, оставлять ли как есть.
 
-The AI drafted the text of Sections 1, 2, 5.7, 6.3 and 6.4 and of this statement at B's request; B checked the numbers against `results/` and edited the text.
+The AI drafted the text of Sections 1, 2, 5.7, 6.3, 6.4, 7 and 8 and of this statement at B's request; B checked the numbers against `results/` and edited the text.
 
 *Student B.* The AI helped to write and debug the ML code (`ml/explore.py`, `ml/train.py`, `ml/plots.py`), suggested
 the leakage check, and re-ran the code in a fresh clone to check that the results are reproducible. It extracted the
