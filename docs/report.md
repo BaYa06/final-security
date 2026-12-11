@@ -21,7 +21,9 @@ Repository: https://github.com/BaYa06/final-security (submitted version: tag `su
 
 ## Abstract
 
-> **TODO (A+B, писать последним):** ≤ 150 слов: проблема, что сделали, как измеряли, главные числа из results/*, вывод.
+> **[DRAFT AI 2026-12-11 — 150 слов (wc -w); числа из results/summary.md, metrics.json, evidence/; A и B проверяют]**
+
+MQTT brokers connect IoT devices; a broker with anonymous, plain-text access exposes all of them. We built a Docker lab with an Eclipse Mosquitto broker, reproduced attacks on it, and hardened it in five cumulative stages: authentication, access control lists, TLS, mutual TLS and resource limits. For each stage we recorded which attacks still succeed and measured message latency, broker CPU and connection time over three runs. Authentication and access control blocked anonymous access, spoofed data and unauthorised commands without measurable latency cost; TLS added about 0.35 ms per message and raised connection time from 1.5 ms to about 53 ms; mutual TLS stopped access with stolen passwords; a byte-rate limit reduced a flood from a compromised device about ninefold. As an offline detection layer, XGBoost trained on MQTTset reached 0.9234 multiclass accuracy, but 69.59% of the official test rows also occur in training, which limits what such scores show.
 
 ## 1 Introduction
 
@@ -362,7 +364,7 @@ We used Claude Code (Anthropic) as an assistant. Every use is logged with a date
 All numbers come from our own runs in `results/`; the AI did not produce any result.
 > **TODO (B):** текст ниже составлен ИИ по AI_USE.md — сверить и решить, оставлять ли как есть.
 
-The AI drafted the text of Sections 1, 2, 5.7, 6.3, 6.4, 7 and 8 and of this statement at B's request; B checked the numbers against `results/` and edited the text.
+The AI drafted the text of the Abstract, Sections 1, 2, 5.7, 6.3, 6.4, 7 and 8, slides 9–10 and this statement at B's request; B checked the numbers against `results/` and edited the text.
 
 *Student B.* The AI helped to write and debug the ML code (`ml/explore.py`, `ml/train.py`, `ml/plots.py`), suggested
 the leakage check, and re-ran the code in a fresh clone to check that the results are reproducible. It extracted the

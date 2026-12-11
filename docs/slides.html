@@ -156,14 +156,38 @@ th { background: #eef4fc; }
 <!-- 9 Lessons & limits -->
 <section>
   <h2>Lessons and limitations</h2>
-  <div class="todo">TODO (A+B): 2–3 lessons and 2–3 limitations — write after section 7 (Discussion) of the report</div>
+  <div class="todo">DRAFT AI 2026-12-11 (from report sections 7–8) — A and B check</div>
+  <div class="row">
+    <div>
+      <p><b>Lessons</b></p>
+      <ul>
+        <li>auth + ACL + mTLS: most attacks closed; cost paid once per connection (connect ≈ 16 ms with auth, ≈ 56 ms with mTLS), not per message</li>
+        <li>Guessing is not slowed by the broker: weak password found in 26 attempts until mTLS</li>
+        <li>Rate limits must count what the attack consumes: packets/s failed, 32 kB/s worked</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>Limitations</b></p>
+      <ul>
+        <li>All VMs on one laptop, probe on the broker host, n = 3 runs</li>
+        <li>MQTTset: 69.59 % of test rows seen in train, 35.29 % ambiguous</li>
+        <li>Packet features are encrypted after TLS; ML not tested on our lab traffic</li>
+      </ul>
+    </div>
+  </div>
   <div class="num">9</div>
 </section>
 
 <!-- 10 Conclusion -->
 <section>
   <h2>Conclusion</h2>
-  <div class="todo">TODO (A+B): answers to RQ1–RQ3 and future work — after section 8 of the report</div>
+  <div class="todo">DRAFT AI 2026-12-11 (from report section 8) — A and B check</div>
+  <ul>
+    <li><b>RQ1 attacks:</b> auth/ACL stop anonymous access, spoofing, foreign commands; TLS stops sniffing; mTLS stops stolen passwords; byte-rate limit cuts a compromised-device flood ≈ 9×</li>
+    <li><b>RQ2 cost:</b> no measurable cost without TLS; TLS +0.35 ms per message; connect 1.5 → ≈ 53 ms</li>
+    <li><b>RQ3 ML:</b> trees reach 0.95 binary accuracy on the official split, but its scores mostly reflect rows already seen in training</li>
+    <li><b>Future work:</b> ML on our own lab traffic, flow-level features, login rate limiting, more runs and brokers</li>
+  </ul>
   <p class="small">Code and data: github.com/BaYa06/final-security · Demo: CAD_MiniProject_P13_&lt;TeamName&gt;_Demo.mp4</p>
   <div class="num">10</div>
 </section>
