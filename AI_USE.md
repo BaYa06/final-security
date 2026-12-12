@@ -19,22 +19,22 @@
 | 2026-12-06 | По моей просьбе скопировал файлы A из p13-results/ в results/ (results.csv заменил шаблон, + setup.md, versions.md, raw/), сверил побайтно (cmp/diff), удалил p13-results/; запустил plots.py: построены графики baseline, summary.csv/md | TODO |
 | 2026-12-06 | Создал CLAUDE.md (контекст и правила для Claude у A), git init, первый коммит и push в github.com/BaYa06/final-security по моей команде | TODO |
 | 2026-12-06 | По моему подтверждению записал договорённости с A в CLAUDE.md, README, plan.md, report_skeleton.md: кумулятивные этапы, прогрев 10 сообщений, формат connect.csv, flood.csv, lab/, владельцы файлов в results/ | TODO |
-| 2026-12-06 | A: пошагово помог установить Ubuntu и Kali в UTM, настроить сеть Host Only и статические IP | TODO |
-| 2026-12-06 | A: написал lab/docker-compose.yml, baseline.conf, auth.conf, sensors/sensor.py, scripts/make_creds.sh и make_passwd.sh | TODO |
-| 2026-12-06 | A: написал bench/measure.py (задержка + CPU), recompute_warmup.py, а для Kali flood.py и bruteforce.py с лимитами из scope | TODO |
-| 2026-12-06 | A: нашёл свой баг в measure.py (flood-тест перезаписал raw baseline), исправил, baseline переснят | TODO |
-| 2026-12-06 | A: составил текст scope statement (адреса и лимиты проверила и отправила я) | TODO |
-| 2026-12-06 | A: перенёс лабораторию в lab/, .gitignore для секретов, дал команды коммитов (выполнила я) | TODO |
-| 2026-12-06 | A: написал ACL (least privilege), acl.conf, учётку controller; тесты атакующего с паролем operator (команда, подмена, $SYS) | TODO |
-| 2026-12-06 | A: разобрал по pcap время Connect→ConnAck при переборе (брокер не замедляет ответы, паузы на стороне клиента) | TODO |
-| 2026-12-06 | A: команды для сбора доказательств (tshark → txt), переименовал скриншоты, evidence/README.md | TODO |
-| 2026-12-06 | A: написал make_certs.sh (свой CA и сертификат брокера), tls.conf, TLS для датчиков, compose с портом из .env | TODO |
-| 2026-12-06 | A: тесты TLS с Kali (nmap, недоверенный сертификат, украденный пароль), разбор записи (alert 48, нет MQTT в открытом виде) | TODO |
-| 2026-12-06 | A: написал make_client_certs.sh, mtls.conf (require_certificate, use_identity_as_username), клиентские сертификаты для датчиков | TODO |
-| 2026-12-06 | A: тесты mTLS с Kali (украденный пароль без сертификата, поддельный сертификат), разбор причин отказа в логе брокера | TODO |
-| 2026-12-06 | A: написал limits.conf и limits_firewall.sh; первое правило (пакеты/с) оказалось неэффективным, заменил на байты/с после замера | TODO |
-| 2026-12-06 | A: сценарий «скомпрометированное устройство» (украденный сертификат sensor-05), тесты max_packet_size и max_connections | TODO |
-| 2026-12-06 | ИИ (A): написал lab/bench/connect_time.py, команды прогонов connect по 6 этапам, раздел Connect time в setup.md | TODO |
+| 2026-12-06 | A: пошагово помог установить Ubuntu и Kali в UTM, настроить сеть Host Only и статические IP | Сама проходила установку Ubuntu и Kali, проверяла ip a, ping между VM, nmcli на Kali |
+| 2026-12-06 | A: написал lab/docker-compose.yml, baseline.conf, auth.conf, sensors/sensor.py, scripts/make_creds.sh и make_passwd.sh | Запускала compose и видела в логах connect: Success датчиков |
+| 2026-12-06 | A: написал bench/measure.py (задержка + CPU), recompute_warmup.py, а для Kali flood.py и bruteforce.py с лимитами из scope | Запускала measure.py и видела строки результатов; flood и bruteforce запускала с Kali и смотрела вывод |
+| 2026-12-06 | A: нашёл свой баг в measure.py (flood-тест перезаписал raw baseline), исправил, baseline переснят | Увидела, что raw baseline перезаписан, и пересняла baseline |
+| 2026-12-06 | A: составил текст scope statement (адреса и лимиты проверила и отправила я) | Проверила адреса и лимиты и отправила scope сама |
+| 2026-12-06 | A: перенёс лабораторию в lab/, .gitignore для секретов, дал команды коммитов (выполнила я) | Выполняла коммиты и смотрела git status: секретов в нём нет |
+| 2026-12-06 | A: написал ACL (least privilege), acl.conf, учётку controller; тесты атакующего с паролем operator (команда, подмена, $SYS) | Запускала тесты с Kali и видела, что команда, подмена и $SYS отклонены (скриншоты acl_*) |
+| 2026-12-06 | A: разобрал по pcap время Connect→ConnAck при переборе (брокер не замедляет ответы, паузы на стороне клиента) | Смотрела pcap в Wireshark: время Connect→ConnAck |
+| 2026-12-06 | A: команды для сбора доказательств (tshark → txt), переименовал скриншоты, evidence/README.md | Собирала скриншоты и проверяла, что файлы лежат в evidence/ |
+| 2026-12-06 | A: написал make_certs.sh (свой CA и сертификат брокера), tls.conf, TLS для датчиков, compose с портом из .env | Видела openssl verify … OK и SAN; датчики на TLS подключились |
+| 2026-12-06 | A: тесты TLS с Kali (nmap, недоверенный сертификат, украденный пароль), разбор записи (alert 48, нет MQTT в открытом виде) | Запускала nmap и тесты с Kali; в Wireshark видела alert 48 и отсутствие MQTT |
+| 2026-12-06 | A: написал make_client_certs.sh, mtls.conf (require_certificate, use_identity_as_username), клиентские сертификаты для датчиков | Видела issued … и OK для клиентских сертификатов; датчики подключились по mTLS |
+| 2026-12-06 | A: тесты mTLS с Kali (украденный пароль без сертификата, поддельный сертификат), разбор причин отказа в логе брокера | Запускала тесты с Kali и читала в логе брокера peer did not return a certificate и certificate verify failed |
+| 2026-12-06 | A: написал limits.conf и limits_firewall.sh; первое правило (пакеты/с) оказалось неэффективным, заменил на байты/с после замера | Видела счётчики iptables и число доставленных сообщений: 79 740 против 8 295 |
+| 2026-12-06 | A: сценарий «скомпрометированное устройство» (украденный сертификат sensor-05), тесты max_packet_size и max_connections | Запускала flood с украденным сертификатом, пакет 2000 байт и 25 подключений; видела результаты (скриншоты limits_*) |
+| 2026-12-06 | ИИ (A): написал lab/bench/connect_time.py, команды прогонов connect по 6 этапам, раздел Connect time в setup.md | Сверила хеш файла connect_time.py (101 строка, 8ce7b010…), запускала прогоны и смотрела connect.csv (failed=0) |
 | 2026-12-07 | git pull данных A; сверил results/connect/flood.csv с raw (0 расхождений), проверил отсутствие секретов в git; добавил в plots.py connect.csv и графики flood (тест крайних случаев во временной папке нашёл и исправил ошибку); построил графики по 6 этапам; коммит и push по моей команде | TODO |
 | 2026-12-07 | Записал решения (ML офлайн, файл docs/report_A_sections.md для A, распределение 8.x — предложение) в CLAUDE.md, report_skeleton.md, plan.md | TODO |
 | 2026-12-07 | Шаг 8: чек-лист сдачи в plan.md (заморозка данных, проверка чисел, 4 файла с именами, Code.zip через git archive + проверка секретов, demo, взаимный разбор кода, AI use); коммит и push по моей команде | TODO |
@@ -53,4 +53,4 @@
 | 2026-12-11 | (B) По моей просьбе написал разделы 6.3 (стоимость защит) и 6.4 (ML-детекция) в docs/report.md: числа из results/summary.md, metrics.json, flood.csv и evidence/ (число ошибок на неоднозначных строках посчитано из confusion matrix в metrics.json); помечены DRAFT AI; в AI-use statement добавлен список разделов, написанных ИИ; коммит и push по моей команде | TODO |
 | 2026-12-11 | (B) По моей просьбе написал разделы 7 Discussion и 8 Conclusion в docs/report.md (по 6.3, 6.4, evidence/ и статьям [1]–[3]); помечены DRAFT AI; AI-use statement дополнен (разделы 7, 8) | TODO |
 | 2026-12-11 | (B) По моей просьбе написал Abstract (150 слов, подсчёт wc -w) и слайды 9–10 (по разделам 7–8); помечены DRAFT AI; AI-use statement дополнен | TODO |
-| 2026-12-12 | ИИ (A): чинил брокер после переустановки (команды по README), нашёл дыру в make_creds.sh, повторил подмену на baseline, сверил тексты и слайды B с данными, нарисовал docs/fig_lab_architecture.png, собрал факты для разделов A, написал черновик продолжения 4.2 [DRAFT AI] и предложил фактические правки к моим 3, 4, 5, 6.1, 6.2 | TODO |
+| 2026-12-12 | ИИ (A): чинил брокер после переустановки (команды по README), нашёл дыру в make_creds.sh, повторил подмену на baseline, сверил тексты и слайды B с данными, нарисовал docs/fig_lab_architecture.png, собрал факты для разделов A, написал черновик продолжения 4.2 [DRAFT AI] и предложил фактические правки к моим 3, 4, 5, 6.1, 6.2 | Выполняла пересборку и видела все 9 проверок; видела строку 99.9 в выводе подмены; сама выбрала заголовки слайдов; читала правки ИИ к разделам и принимала их |
