@@ -8,7 +8,7 @@ if [ -f secrets/credentials.txt ]; then
 fi
 mkdir -p secrets
 umask 077
-for u in sensor-01 sensor-02 sensor-03 sensor-04 sensor-05 valve-01 bench; do
+for u in sensor-01 sensor-02 sensor-03 sensor-04 sensor-05 valve-01 controller bench; do
   echo "$u:$(openssl rand -hex 16)" >> secrets/credentials.txt
 done
 echo "operator:sunshine" >> secrets/credentials.txt
