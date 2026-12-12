@@ -2,7 +2,7 @@
 
 Author: A. Sections 3, 4, 5.1–5.6, 6.1, 6.2. Numbers checked against results/*.csv, results/setup.md and evidence/ on 2026-12-12.
 Table and figure numbers are local to this file (Fig. 1, Tables 1–2); B renumbers them when merging.
-AI assistance: the paragraph marked [DRAFT AI] was drafted by A's AI; the other text is A's, with factual corrections suggested by the AI and accepted by A (see AI_USE.md).
+AI assistance: see Appendix B (Student A part) at the end of this file.
 
 ---
 
@@ -43,15 +43,11 @@ Table 1 lists the attacks, the stage each was run against, what was observed and
 
 Table 1. Reproduced attacks.
 
-In the baseline, an anonymous client on Kali read all telemetry and the `$SYS` tree and sent OPEN to the valve, which executed it (A1, A2). Wireshark shows CONNECT packets with flags 0x02 (clean session only, no username or password fields). After authentication was added, the password appears in plaintext in CONNECT (A4).
+In the baseline, an anonymous client on Kali read every topic, including `$SYS`, and sent OPEN to the valve, which executed it (A1, A2). The same client published a forged reading of 99.9 on sensor-01's topic, and a subscriber received it between two genuine readings (A3). Wireshark shows CONNECT packets with flags 0x02, i.e. without username and password fields; once authentication was enabled, the password appeared in plaintext in CONNECT (A4).
 
-> **[DRAFT AI 2026-12-12 — A проверяет и переписывает своими словами]**
+Password guessing (A5) only makes sense from the auth stage on. bruteforce.py worked through a top-1000 wordlist at no more than 10 attempts/s; the operator password is the 26th word, so it was found after 26 attempts, in 11.8 s at auth and 14.6 s at acl. The broker refused each wrong password about 10–17 ms after CONNECT and did not slow down repeated failures. The external flood (A6), one run each at 100, 500, 1000 and 2000 msg/s, raised broker CPU from 1.26 % to 4.71 %, while the mean probe latency stayed at or below 1.44 ms and no probe message was lost.
 
-A forged reading published by an anonymous client was delivered to a subscriber between two genuine readings of sensor-01 (A3). Password guessing (A5) requires the auth stage, because the baseline accepts any client. bruteforce.py tried a top-1000 wordlist at no more than 10 attempts per second. The operator password is word 26 of the list, so it was found after 26 attempts: in 11.8 s at the auth stage and in 14.6 s at the acl stage. Each failed login is refused with a CONNACK about 10–17 ms after CONNECT, and repeated failures are not slowed down. The external flood (A6) from Kali at 100, 500, 1000 and 2000 msg/s, one run per rate, raised broker CPU from 1.26 % to 4.71 %. The mean probe latency stayed at or below 1.44 ms, and no probe message was lost.
-
-A7 and A8 test what remains open after the later stages. At the tls stage a stolen operator password still reads the sensor topics. At the mtls stage the genuine sensor-05 certificate is accepted, so a 2000 msg/s flood on that sensor's own topic gets through: the flood client sent 90,007 messages in 45 s, a subscriber received 72,727 in a 40 s window, and broker CPU reached 8.71 %. Two counts need care here. The sent count of flood.py is the number of messages the client queued, not the number delivered, and all delivered counts were taken at a subscriber. A9 and A10 test the limits stage itself and are reported in Section 5.5.
-
-Of the attack classes in MQTTset, bruteforce corresponds to A5, and flood/DoS to A6 and A8. Malformed packets and SlowITe were not reproduced.
+A7 and A8 probe what the later stages leave open. At tls a stolen operator password still reads the sensor topics; at mtls the genuine sensor-05 certificate is accepted, so a 2000 msg/s flood on the sensor's own topic gets through (90,007 messages sent in 45 s; 72,727 received by a subscriber in a 40 s window; broker CPU 8.71 %). The sent count is what the client queued, not what was delivered. A9 and A10 test the limits stage and are discussed in Section 5.5. Of the MQTTset attack classes, bruteforce corresponds to A5 and flood/DoS to A6 and A8; malformed packets and SlowITe were not reproduced.
 
 ## 5 Countermeasure design
 
