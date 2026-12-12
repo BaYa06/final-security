@@ -25,3 +25,9 @@
 - Raw: `results/raw/connect_<stage>_run<N>.csv` with columns `i,warmup,sock_ms,connect_ms,rc`.
 - 2026-12-06, order: limits, mtls, tls, acl, auth, baseline; before each stage `docker compose up -d --force-recreate` + 5 s wait; sensors running (5 sensors + valve). During limits runs the iptables rules were on; they match `-i enp0s2` only, the client ran on the broker host.
 - paho-mqtt 2.1.0 (project .venv).
+
+## Warm-up check for tls and mtls (2026-12-12)
+- Checked the first 20 raw values of results/raw/tls_run{1,2,3}.csv and mtls_run{1,2,3}.csv.
+- In all 6 runs the first 2 messages are faster (0.25-0.83 ms) and the 3rd is 0.30-1.22 ms; from the 4th message on, values are mostly 1.0-2.5 ms. No run shows a spike upwards at the start.
+- All deviating values fall within the first 3 messages, so the agreed warm-up of 10 messages covers them; the rule is unchanged. The cause of the faster first messages was not investigated.
+- flood.csv `delivered=` (scenario=compromised_device): number of sensor-05 messages received by a subscriber (operator, `mosquitto_sub -t sensors/sensor-05/telemetry`) during a 40 s window that covers the 30 s measure.py run; counted with `wc -l`. Evidence: evidence/2026-12-06_{mtls_flood,limits_flood,limits_flood_bytes}_delivered.txt and the matching screenshots. `fw=` names the iptables rule that was active (pkts300 = 300 packets/s per source, bytes32kb = 32 kB/s per source).
