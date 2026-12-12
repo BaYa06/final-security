@@ -1,0 +1,13 @@
+# 2026-12-12 clean-machine test: lab rebuilt from git following lab/README.md
+Steps: make_creds -> make_passwd -> install_acl -> make_certs -> make_client_certs -> .env -> docker compose up -d --build
+Gap found: make_creds.sh did not create the "controller" account used by the ACL (fixed in commit e1d9c07).
+Smoke test (mosquitto_sub -t 'sensors/#' -C 1 -W 5 from the broker host to 192.168.128.10):
+baseline anonymous (OK)               OK
+auth anonymous (REFUSED)              REFUSED
+auth operator (OK)                    OK
+acl operator (OK)                     OK
+tls plain 1883 (REFUSED)              REFUSED
+tls operator + CA (OK)                OK
+mtls password only (REFUSED)          REFUSED
+mtls operator cert (OK)               OK
+limits operator cert (OK)             OK
