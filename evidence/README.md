@@ -44,3 +44,4 @@ Synthetic accounts only. Delete captures and logs after grades are released (cou
 | *_limits_big_packet*.txt, *_limits_big_packet_*.png | limits | 2000-byte packet: broker disconnects the client (oversize packet) |
 | *_limits_max_connections.txt, *_limits_max_connections_refused.png | limits | 14 of 25 extra connections accepted (20 - 6), 11 refused |
 | *_limits_measurements.png | limits | normal measurements of the limits stage |
+| 2026-12-12_baseline_spoof_accepted.txt | baseline | spoofed sensor reading (99.9) from an anonymous client is accepted and delivered to subscribers (re-run on the rebuilt broker) |
