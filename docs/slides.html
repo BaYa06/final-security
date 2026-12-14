@@ -40,7 +40,8 @@ th { background: #eef4fc; }
 <section><div class="title">
   <h1>MQTT-Lock: securing an IoT broker</h1>
   <p>Mini-project P13 · Cyber Attacks and Defences</p>
-  <div class="todo">TODO (A+B): TeamName, names of A and B, date of presentation</div>
+  <p>Team MQTT</p>
+  <p>Alina Ashirova (240141033) · Baiirbek Kholikov (240141011) · group COMCEH24</p>
   <p class="small">github.com/BaYa06/final-security</p>
 </div><div class="num">1</div></section>
 
@@ -61,19 +62,12 @@ th { background: #eef4fc; }
 <!-- 3 Lab (A) -->
 <section>
   <h2>Lab: Mosquitto 2.1.4 in Docker, attacker on a separate VM</h2>
-  <div class="row" style="align-items:center">
-    <div class="box">Kali VM (attacker)<br><span class="small">192.168.128.20</span></div>
-    <div style="text-align:center;font-size:22pt">→ Host-Only →</div>
-    <div class="box">Ubuntu VM, Docker<br><b>Mosquitto broker</b><br><span class="small">192.168.128.10 : 1883 / 8883</span></div>
-    <div style="text-align:center;font-size:22pt">⇄</div>
-    <div class="box">Sensors container<br><span class="small">5 sensors (1 msg/s) + valve-01 actuator</span></div>
-  </div>
-  <ul style="margin-top:0.4in">
+  <img src="fig_lab_architecture.png" style="max-height:4.3in">
+  <ul style="margin-top:0.15in">
     <li>Six cumulative configurations: one config file per stage, switched with <code>STAGE=</code></li>
     <li>Measurement: probe 10 msg/s, 60 s per run, 3 runs per stage, broker CPU via psutil</li>
   </ul>
-  <div class="todo">TODO (A): check the diagram; or replace it with the lab figure from the report</div>
-  <div class="foot">Sources: lab/docker-compose.yml, results/setup.md, results/versions.md</div>
+  <div class="foot">Sensors run in the same Ubuntu VM (Docker network 172.28.0.0/24). Sources: lab/docker-compose.yml, results/setup.md, results/versions.md</div>
   <div class="num">3</div>
 </section>
 
@@ -84,7 +78,7 @@ th { background: #eef4fc; }
     <div><img src="../evidence/2026-12-06_baseline_kali_anon_sub_valve_open.png"></div>
     <div><img src="../evidence/2026-12-06_baseline_valve_open_log.png"></div>
   </div>
-  <div class="todo">TODO (A): list of reproduced attacks (anonymous read, $SYS, command injection, brute force, flood, oversize packet) — check and choose the screenshots</div>
+  <p class="small" style="margin-top:8px"><b>Reproduced attacks:</b> anonymous read + $SYS · command injection (valve OPEN) · spoofed telemetry · sniffing (plaintext, password visible on auth) · password brute force · stolen password · flood (outsider and compromised device) · oversize packet · connection exhaustion (from the broker host)</p>
   <div class="foot">evidence/2026-12-06_baseline_kali_anon_sub_valve_open.png, evidence/2026-12-06_baseline_valve_open_log.png</div>
   <div class="num">4</div>
 </section>
@@ -107,24 +101,23 @@ th { background: #eef4fc; }
 
 <!-- 6 Results: attacks (A) -->
 <section>
-  <h2 class="todo" style="font-size:20pt">TODO (A): claim title for attack results</h2>
-  <table style="font-size:12pt">
+  <h2 style="font-size:20pt">Each stage closes the attacks it targets; only a compromised device is merely slowed down</h2>
+  <table style="font-size:15pt">
     <tr><th>Stage</th><th>Observed in the lab</th></tr>
-    <tr><td>baseline</td><td>anonymous read of all topics and $SYS; OPEN command executed by the valve</td></tr>
+    <tr><td>baseline</td><td>anonymous read of all topics and $SYS; OPEN command executed by the valve; spoofed reading accepted</td></tr>
     <tr><td>auth</td><td>anonymous refused; weak operator password guessed in 26 attempts; passwords visible in the capture</td></tr>
     <tr><td>acl</td><td>$SYS denied; spoofed reading dropped; operator's CLOSE dropped; brute force still possible</td></tr>
     <tr><td>tls</td><td>capture has no MQTT layer, password found 0 times; stolen password still reads</td></tr>
-    <tr><td>mtls</td><td>stolen password without certificate refused; forged certificate refused; stolen sensor certificate: 72 727 of 90 007 flood messages delivered in 40 s</td></tr>
-    <tr><td>limits</td><td>32 kB/s rule: 8 295 flood messages delivered; 2000-byte packet → client disconnected; 11 of 25 extra connections refused</td></tr>
+    <tr><td>mtls</td><td>stolen password without certificate refused; forged certificate refused; stolen sensor certificate accepted: flood 2000 msg/s, subscriber received 72&nbsp;727 msgs in 40 s</td></tr>
+    <tr><td>limits</td><td>32 kB/s rule: 8&nbsp;295 flood messages delivered; 2000-byte packet → client disconnected; 25 new connections → 14 accepted (cap 20, 6 used by lab clients)</td></tr>
   </table>
-  <div class="todo">TODO (A): check each cell against the evidence files; turn into ✓/✗ if you prefer</div>
   <div class="foot">Source: evidence/README.md and the files it lists</div>
   <div class="num">6</div>
 </section>
 
 <!-- 7 Results: cost -->
 <section>
-  <h2 class="todo" style="font-size:20pt">TODO (A/B): claim title for the cost results</h2>
+  <h2 style="font-size:20pt">Protection is cheap per message (+0.35 ms) but costly per connection (1.5 → 53 ms)</h2>
   <div class="row">
     <div><img src="../results/figures/stage_latency_ms.png"></div>
     <div><img src="../results/figures/stage_connect_ms.png"></div>
@@ -141,7 +134,7 @@ th { background: #eef4fc; }
 
 <!-- 8 ML -->
 <section>
-  <h2 class="todo" style="font-size:20pt">TODO (B): claim title for the ML results</h2>
+  <h2 style="font-size:20pt">Tree models reach 0.92–0.95 accuracy on MQTTset, but 70 % of the test rows were already in training</h2>
   <div class="row">
     <div style="flex:1.2"><img src="../results/figures/ml_f1_macro.png"></div>
     <div style="flex:0.8"><img src="../results/confusion_multiclass_xgboost_official.png" style="max-height:3.6in"></div>
@@ -156,13 +149,12 @@ th { background: #eef4fc; }
 <!-- 9 Lessons & limits -->
 <section>
   <h2>Lessons and limitations</h2>
-  <div class="todo">DRAFT AI 2026-12-11 (from report sections 7–8) — A and B check</div>
   <div class="row">
     <div>
       <p><b>Lessons</b></p>
       <ul>
         <li>auth + ACL + mTLS: most attacks closed; cost paid once per connection (connect ≈ 16 ms with auth, ≈ 56 ms with mTLS), not per message</li>
-        <li>Guessing is not slowed by the broker: weak password found in 26 attempts until mTLS</li>
+        <li>Guessing is not slowed by the broker: weak password found in 26 attempts (auth, acl); mTLS ends it</li>
         <li>Rate limits must count what the attack consumes: packets/s failed, 32 kB/s worked</li>
       </ul>
     </div>
@@ -181,14 +173,13 @@ th { background: #eef4fc; }
 <!-- 10 Conclusion -->
 <section>
   <h2>Conclusion</h2>
-  <div class="todo">DRAFT AI 2026-12-11 (from report section 8) — A and B check</div>
   <ul>
     <li><b>RQ1 attacks:</b> auth/ACL stop anonymous access, spoofing, foreign commands; TLS stops sniffing; mTLS stops stolen passwords; byte-rate limit cuts a compromised-device flood ≈ 9×</li>
     <li><b>RQ2 cost:</b> no measurable cost without TLS; TLS +0.35 ms per message; connect 1.5 → ≈ 53 ms</li>
     <li><b>RQ3 ML:</b> trees reach 0.95 binary accuracy on the official split, but its scores mostly reflect rows already seen in training</li>
     <li><b>Future work:</b> ML on our own lab traffic, flow-level features, login rate limiting, more runs and brokers</li>
   </ul>
-  <p class="small">Code and data: github.com/BaYa06/final-security · Demo: CAD_MiniProject_P13_&lt;TeamName&gt;_Demo.mp4</p>
+  <p class="small">Code and data: github.com/BaYa06/final-security · Demo: CAD_MiniProject_P13_MQTT_Demo.mp4</p>
   <div class="num">10</div>
 </section>
 

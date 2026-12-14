@@ -31,7 +31,11 @@ h3 { font-size: 12pt; }
 p { text-align: justify; margin: 0.4em 0; }
 table { border-collapse: collapse; font-size: 9.5pt; margin: 0.6em auto; }
 th, td { border: 1px solid #999; padding: 2px 6px; }
-img { display: block; max-width: 75%; margin: 0.6em auto 0.2em; }
+img { display: block; max-width: 62%; margin: 0.6em auto 0.2em; }
+/* two figures side by side: <div class="figrow" markdown="1"> in report.md */
+.figrow { display: flex; gap: 0.5cm; align-items: flex-start; }
+.figrow p { flex: 1; margin: 0; }
+.figrow img { max-width: 100%; }
 blockquote { border-left: 4px solid #e0a000; background: #fff6dd; margin: 0.5em 0; padding: 0.2em 0.8em;
              font-family: Helvetica, Arial, sans-serif; font-size: 9pt; }
 code { font-size: 9.5pt; }

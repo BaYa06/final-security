@@ -37,7 +37,7 @@ Conditions: results/setup.md. Rows without scenario: rate sweep.
 | baseline | 3 | 1000 | – | – | 0.32 | 2.48 |
 | baseline | 4 | 2000 | – | – | 0.70 | 4.71 |
 | mtls | 1 | 2000 | compromised_device | – | 0.38 | 8.71 |
-| limits | 1 | 2000 | compromised_device | – | 1.34 | 4.42 |
+| limits | 1 | 2000 | compromised_device | pkts300 | 1.34 | 4.42 |
 | limits | 2 | 2000 | compromised_device | bytes32kb | 0.42 | 0.52 |
 
 ## ML models (from metrics.json)
