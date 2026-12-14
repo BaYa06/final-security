@@ -437,4 +437,4 @@ How to reproduce: `README.md` (ML part) and `lab/README.md` (lab).
 
 ## Appendix D: Scope statement (as submitted on 6 December; approved orally)
 
-> **TODO (A):** вставить сюда дословный текст scope statement, отправленного 2026-12-06 (адреса, лимиты атак, учётки, что вне scope).
+*Scope statement submitted to the instructor on 6 December 2026 and approved orally. The original message could not be retrieved; its content (not verbatim): the only target was the broker 192.168.128.10 on the isolated host-only lab network 192.168.128.0/24, with the attacker at 192.168.128.20; floods at most 2000 msg/s and 60 s; password guessing at most 10 attempts/s and 1000 words; synthetic accounts only; no connection-exhaustion DoS from Kali.*
