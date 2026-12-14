@@ -1,0 +1,1 @@
+target 2000 msg/s: sent 90007 in 45.0 s = 2000 msg/s achieved, failed 0
