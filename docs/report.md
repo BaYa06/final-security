@@ -435,6 +435,6 @@ the slide layout and the build script for the PDF, and corrected the language of
 https://github.com/BaYa06/final-security, tag `submission` (the submitted version).
 How to reproduce: `README.md` (ML part) and `lab/README.md` (lab).
 
-## Appendix D: Scope statement (as submitted on 6 December; approved orally)
+## Appendix D: Scope statement (submitted and approved orally on 6 December)
 
 *Scope statement submitted to the instructor on 6 December 2026 and approved orally. The original message could not be retrieved; its content (not verbatim): the only target was the broker 192.168.128.10 on the isolated host-only lab network 192.168.128.0/24, with the attacker at 192.168.128.20; floods at most 2000 msg/s and 60 s; password guessing at most 10 attempts/s and 1000 words; synthetic accounts only; no connection-exhaustion DoS from Kali.*
