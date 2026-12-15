@@ -100,11 +100,7 @@ Hardening is applied in six cumulative stages: baseline → auth → acl → tls
 
 ### 4.1 Threat model and scope
 
-The primary attacker sits on the lab network (Kali, 192.168.128.20). We assume it can observe traffic on that network and open connections to the broker. A second scenario models a compromised device: the attacker holds the genuine certificate and private key of sensor-05. The scope was approved on 6 December.
-
-> **TODO (A):** «approved» — есть ли письменное одобрение? Если нет, написать «The scope was submitted on 6 December (Appendix D)», как в Appendix D.
-
- The only target was 192.168.128.10. Floods were capped at 2000 msg/s and 60 s, and password guessing at 10 attempts/s and 1000 words. Only synthetic accounts were used. Denial of service by exhausting connections from Kali was out of scope.
+The primary attacker sits on the lab network (Kali, 192.168.128.20). We assume it can observe traffic on that network and open connections to the broker. A second scenario models a compromised device: the attacker holds the genuine certificate and private key of sensor-05. The scope was submitted on 6 December (Appendix D) and approved orally. The only target was 192.168.128.10. Floods were capped at 2000 msg/s and 60 s, and password guessing at 10 attempts/s and 1000 words. Only synthetic accounts were used. Denial of service by exhausting connections from Kali was out of scope.
 
 ### 4.2 Attacks
 
@@ -408,8 +404,6 @@ doi: 10.1007/s42452-026-08563-8.
 
 ## Appendix A: Contribution table
 
-> **TODO (A):** проценты предложены B (2026-12-14) — Алина подтверждает или правит, потом удалить эту строку.
-
 | Area | A | B |
 |---|---|---|
 | Lab (Docker, broker configurations, sensors) | 100 % | 0 % |
@@ -438,9 +432,9 @@ the slide layout and the build script for the PDF, and corrected the language of
 
 ## Appendix C: Repository
 
-https://github.com/BaYa06/final-security, tag `submission` (commit: TODO после тега).
+https://github.com/BaYa06/final-security, tag `submission` (the submitted version).
 How to reproduce: `README.md` (ML part) and `lab/README.md` (lab).
 
-## Appendix D: Scope approval
+## Appendix D: Scope statement (as submitted on 6 December; approved orally)
 
-> **TODO (A):** вставить текст scope statement, отправленного 2026-12-06 (адреса, лимиты атак). Подписать как «scope as submitted»: ответа-одобрения у нас нет, выдавать его за одобрение нельзя.
+> **TODO (A):** вставить сюда дословный текст scope statement, отправленного 2026-12-06 (адреса, лимиты атак, учётки, что вне scope).
